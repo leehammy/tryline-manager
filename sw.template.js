@@ -5,4 +5,3 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.o
 self.addEventListener('message',e=>{if(e.data==='ACTIVATE')self.skipWaiting();});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE),keep=new Set(Object.keys(FILES).map(key));for(const q of await c.keys())if(!keep.has(q.url))await c.delete(q);await self.clients.claim();})()));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;let p=pathOf(e.request.url);if(!p&&e.request.mode==='navigate'&&new URL(e.request.url).href.startsWith(self.registration.scope))p='index.html';if(!p)return;e.respondWith((async()=>{const c=await caches.open(CACHE),cached=await c.match(key(p));if(cached)return cached;const r=await fetch(new URL(p,self.registration.scope));if(r.ok)await c.put(key(p),r.clone());return r;})());});
-
