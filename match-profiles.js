@@ -39,7 +39,7 @@ function ensure(p,rating){
  p.ability??=clamp(Math.round(rating(p)*2),20,198);p.potentialAbility??=clamp(Math.round((p.potential??rating(p))*2),p.ability,200);
  p.consistency??=clamp(8+(p.id*7%12),1,20);p.bigOccasion??=clamp(7+(p.id*11%14),1,20);p.adaptability??=clamp(7+(p.id*13%14),1,20);
  p.professionalism??=clamp(8+(p.id*17%12),1,20);p.settled??=p.club<0?65:100;
- p.experience??=clamp((p.age-18)*4,0,80);
+ p.experience??=clamp((p.age-18)*4,0,80);p.reputation??=clamp(Math.round(p.ability*.82+p.experience*.32),10,200);p.durability??=clamp(9+(p.id*19%12),1,20);
  return p;
 }
 function build(s,m,helpers){
