@@ -1,10 +1,11 @@
 /* Tryline Manager: original offline event simulation. */
 (function(root){
 'use strict';
+const P=typeof module!=='undefined'?require('./match-profiles.js'):root.TrylineProfiles;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const roles=['FB','WG','CE','CE','WG','SO','SH','PR','HK','PR','SR','SR','LF'];
 const bench=['PR','SR','HK','CE'];
-const attrs=['pace','power','stamina','handling','passing','tackle','kicking','vision','discipline','leadership'];
+const attrs=P.attributes;
 const clubDefs=[['Leeds Owls','#f6c341','#203e77',77],['Wigan Iron','#e23747','#f3f2ed',83],['St Helens Pilgrims','#d21739','#f6eee5',80],['Hull Mariners','#222b32','#f1f0e8',69],['Hull East','#e24856','#eee',78],['Warrington Wolveswood','#f2c536','#263e80',79],['Huddersfield Stags','#7b1e40','#efc34e',68],['Castleford Forge','#f79632','#24292b',67],['Wakefield Vale','#3759ae','#f4f4f1',70],['Salford Reds','#d6373c','#181e25',66],['Leigh Lynx','#aa1938','#f5eadf',75],['Perpignan Fire','#eebf36','#b52732',76]];
 const first=['Jack','Harry','Oliver','Josh','Liam','Ben','Luke','Tom','Sam','George','Adam','Joe','Alex','James','Max','Ethan','Finn','Noah','Ryan','Charlie','Will','Nathan','Owen','Kieran','Lewis','Archie','Matthew','Jamie','Callum','Jacob','Daniel','Isaac','Toby','Kai','Joel','Tyler','Aaron','Connor','Mason','Rory','Logan','Dylan','Scott','Dale','Reece'];
 const last=['Walker','Hughes','Bennett','Wilson','Carter','Fletcher','Thompson','Ward','Harrison','Reed','Clarke','Foster','Graham','Brown','Taylor','Parker','Ellis','Hunt','Dixon','Cook','Atkinson','Miller','Robinson','Wright','Scott','Davies','Roberts','Green','Allen','Sykes','Barker','West','Hayes','Bishop','Lowe','Marsh','Wood','Fox','Wells','Cooper','Mills','Ford','King','Bell','Brook','Mason','Rowe','Farrell'];
@@ -13,70 +14,214 @@ const rng=(state)=>{state.seed=(Math.imul(state.seed,1664525)+1013904223)>>>0;re
 const int=(s,a,b)=>Math.floor(rng(s)*(b-a+1))+a;
 const pick=(s,a)=>a[int(s,0,a.length-1)];
 function rating(p,role=p.role){const w=roleWeights[role]||roleWeights[p.role];let n=0,d=0;for(const [k,v] of Object.entries(w)){n+=p[k]*v;d+=v}return Math.round(n/d*5);}
-function fit(p,role){if(p.role===role)return 1;if(['WG','CE','FB'].includes(p.role)&&['WG','CE','FB'].includes(role))return .86;if(['PR','SR','LF'].includes(p.role)&&['PR','SR','LF'].includes(role))return .88;if(['SO','SH','HK'].includes(p.role)&&['SO','SH','HK'].includes(role))return .83;return .65;}
-function roleScore(p,r){return rating(p,r)*fit(p,r)*(.55+.45*p.fitness/100)*(.86+.14*p.morale/100);}
-function player(s,id,club,role,level,young=false){const age=young?int(s,18,20):int(s,19,34),a={id,club,name:pick(s,first)+' '+pick(s,last),role,age,fitness:100,morale:int(s,62,88),injury:0,contract:int(s,1,3),appearances:0,tries:0,goals:0,metres:0,tackles:0,form:[]};const w=roleWeights[role];for(const k of attrs){a[k]=clamp(Math.round(level/5+int(s,-4,3)+(w[k]||0)*.72-1),3,20);}a.potential=clamp(rating(a)+int(s,1,age<24?20:7),rating(a),99);a.wage=Math.round((700+rating(a)**2*.28)/50)*50;a.value=Math.round(Math.max(5000,(rating(a)**2*11)*(age<24?1.25:age>30?.65:1))/1000)*1000;return a;}
-function fixtures(teams){const a=teams.map(t=>t.id),out=[];for(let leg=0;leg<2;leg++){const b=a.slice();for(let r=0;r<b.length-1;r++){const list=[];for(let i=0;i<b.length/2;i++){let h=b[i],v=b[b.length-1-i];if((r+i+leg)%2)[h,v]=[v,h];list.push({h,a:v,result:null});}out.push(list);b.splice(1,0,b.pop());}}return out;}
-function newGame(team=0,seed=Date.now()>>>0){const s={version:1,seed:seed>>>0,season:2027,week:0,team,teams:[],players:[],fixtures:[],news:[],tactics:{attack:'balanced',defence:'balanced',kick:'territory'},training:'balanced',lineup:[],match:null,lastMatch:null,history:[],nextId:1};for(let i=0;i<clubDefs.length;i++){const [name,colour,secondary,level]=clubDefs[i];s.teams.push({id:i,name,colour,secondary,level,cash:Math.round(550000+level*10500),w:0,d:0,l:0,pf:0,pa:0,points:0});const rr=roles.concat(bench,['FB','WG','SO','SH','PR','SR','LF','CE','HK']);for(let j=0;j<rr.length;j++){s.players.push(player(s,s.nextId++,i,rr[j],level-int(s,j<13?0:5,j<13?6:17)));}}for(let i=0;i<28;i++)s.players.push(player(s,s.nextId++,-1,pick(s,roles),int(s,53,77)));s.fixtures=fixtures(s.teams);s.lineup=autoLineup(s,team);s.news=[{week:0,text:'Welcome to '+s.teams[team].name+'. The board expects a competitive season.'}];return s;}
+function fit(p,role){if(p.role===role)return 1;if(p.fact?.positions?.includes(role))return .95;if(['WG','CE','FB'].includes(p.role)&&['WG','CE','FB'].includes(role))return .86;if(['PR','SR','LF'].includes(p.role)&&['PR','SR','LF'].includes(role))return .88;if(['SO','SH','HK'].includes(p.role)&&['SO','SH','HK'].includes(role))return .83;return .65;}
+function roleScore(p,r){return (.68*rating(p,r)+.32*((p.ability??rating(p)*2)/2))*fit(p,r)*(.55+.45*p.fitness/100)*(.86+.14*p.morale/100);}
+function player(s,id,club,role,level,young=false){const age=young?int(s,18,20):int(s,19,34),a={id,club,name:pick(s,first)+' '+pick(s,last),role,age,fitness:100,morale:int(s,62,88),injury:0,contract:int(s,1,3),appearances:0,tries:0,goals:0,metres:0,tackles:0,form:[]};const w=roleWeights[role];for(const k of attrs){a[k]=clamp(Math.round(level/5+int(s,-4,3)+(w[k]||0)*.72-1),3,20);}a.potential=clamp(rating(a)+int(s,1,age<24?20:7),rating(a),99);P.ensure(a,rating);a.wage=Math.round((700+rating(a)**2*.28)/50)*50;a.value=Math.round(Math.max(5000,(rating(a)**2*11)*(age<24?1.25:age>30?.65:1))/1000)*1000;return a;}
+function fixtures(teams){const a=teams.map(t=>t.id),out=[];if(a.length%2)a.push(-1);for(let leg=0;leg<2;leg++){const b=a.slice();for(let r=0;r<b.length-1;r++){const list=[];for(let i=0;i<b.length/2;i++){let h=b[i],v=b[b.length-1-i];if((r+i+leg)%2)[h,v]=[v,h];if(h!==-1&&v!==-1)list.push({h,a:v,result:null});}out.push(list);b.splice(1,0,b.pop());}}return out;}
+function league2027Schedule(teams){
+ const all=fixtures(teams);
+ // Generate a balanced equivalent slate (not the commercially published exact calendar).
+ // Remove two distinct match rounds and one match between their bye teams.
+ const a=0,b=16,seenA=new Set(all[a].flatMap(f=>[f.h,f.a])),seenB=new Set(all[b].flatMap(f=>[f.h,f.a]));
+ const byeA=teams.find(t=>!seenA.has(t.id)).id,byeB=teams.find(t=>!seenB.has(t.id)).id;
+ let rounds=all.filter((_,i)=>i!==a&&i!==b),removed=false;
+ for(const r of rounds){const idx=r.findIndex(f=>(f.h===byeA&&f.a===byeB)||(f.h===byeB&&f.a===byeA));if(!removed&&idx>=0){r.splice(idx,1);removed=true;}}
+ if(!removed)throw Error('Fixture slate construction failed');
+ // Preserve alternating venues for pairs playing twice; orient remaining cycles so every club has 13 home and 13 away.
+ const groups=new Map();for(const f of rounds.flat()){const k=[f.h,f.a].sort((x,y)=>x-y).join(':');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(f);}
+ const singles=[...groups.values()].filter(g=>g.length===1).map(g=>g[0]),remaining=new Set(singles);
+ while(remaining.size){let edge=remaining.values().next().value,from=edge.h,start=from;do{const f=[...remaining].find(q=>q.h===from||q.a===from);if(!f)throw Error('Unbalanced single fixture cycle');const to=f.h===from?f.a:f.h;f.h=from;f.a=to;remaining.delete(f);from=to;}while(from!==start);}
+ for(const t of teams){if(rounds.flat().filter(f=>f.h===t.id).length!==13||rounds.flat().filter(f=>f.a===t.id).length!==13)throw Error('Venue balance');}
+ const pairs=[['Huddersfield Giants','Bradford Bulls'],['Warrington Wolves','Leigh Leopards'],['Hull FC','Hull KR'],['Catalans Dragons','Toulouse Olympique'],['Castleford Tigers','York Knights'],['Leeds Rhinos','Wakefield Trinity'],['St Helens','Wigan Warriors']];
+ const magic=pairs.map(([h,a])=>({h:teams.find(t=>t.name===h).id,a:teams.find(t=>t.name===a).id,result:null,neutral:true,stage:'magic'}));
+ rounds.splice(12,0,magic);return rounds;
+}
+function assignSeasonSchedule(s){if(s.dataMode==='real'&&s.teams.length===15){s.format='sl2027';s.regularRounds=29;s.magicRound=12;s.fixtures=league2027Schedule(s.teams);}else{s.format='classic';s.fixtures=fixtures(s.teams);s.regularRounds=s.fixtures.length;s.magicRound=-1;}s.champion=null;s.leagueLeader=null;s.playoffSeeds=null;}
+function winner(f){if(f.winner!=null)return f.winner;return f.result[0]>f.result[1]?f.h:f.a;}
+function appendPlayoffs(s){
+ if(s.format!=='sl2027')return;
+ if(s.week===s.regularRounds){const seeds=table(s).slice(0,7).map(t=>t.id);s.playoffSeeds=seeds;s.leagueLeader=seeds[0];s.fixtures.push([[1,6],[2,5],[3,4]].map(([h,a])=>({h:seeds[h],a:seeds[a],result:null,stage:'eliminator'})));s.news.unshift({week:s.week,text:s.teams[seeds[0]].name+' wins the League Leaders’ Shield. Seven clubs qualify for the play-offs.'});}
+ else if(s.week===s.regularRounds+1){const seed=s.playoffSeeds,win=s.fixtures[s.week-1].map(winner).sort((a,b)=>seed.indexOf(a)-seed.indexOf(b));s.fixtures.push([{h:seed[0],a:win[2],result:null,stage:'semi'},{h:win[0],a:win[1],result:null,stage:'semi'}]);}
+ else if(s.week===s.regularRounds+2){const seed=s.playoffSeeds,win=s.fixtures[s.week-1].map(winner).sort((a,b)=>seed.indexOf(a)-seed.indexOf(b));s.fixtures.push([{h:win[0],a:win[1],result:null,stage:'grandfinal',neutral:true}]);}
+ else if(s.week===s.regularRounds+3){s.champion=winner(s.fixtures[s.week-1][0]);s.news.unshift({week:s.week,text:s.teams[s.champion].name+' wins the Grand Final!'});}
+}
+
+function newGame(team=0,seed=Date.now()>>>0,pack=null){
+const useReal=pack?.schemaVersion===1&&Array.isArray(pack.clubs)&&pack.clubs.length>=6;
+const s={version:1,dataMode:useReal?'real':'fictional',dataSeason:useReal?pack.season:null,seed:seed>>>0,season:useReal?pack.season:2027,week:0,team,teams:[],players:[],fixtures:[],news:[],captain:null,kicker:null,tactics:{attack:'balanced',defence:'balanced',kick:'territory'},training:'balanced',lineup:[],match:null,lastMatch:null,history:[],nextId:1};
+const colors=['#eebf36','#bf2948','#305bb6','#1b2531','#a8354b','#db8c32','#56276b','#119378','#e36440','#b42f2f','#236abe','#e2bd42','#e6ecf0','#91537b','#1e839c'];
+const defs=useReal?pack.clubs.map((c,i)=>[c.name,colors[i%colors.length],i%2?'#f4f4ed':'#183747',c.performance?.played?clamp(Math.round(73+(c.performance.pointDifference??(c.performance.pointsFor-c.performance.pointsAgainst))/c.performance.played*.64),58,87):66]):clubDefs;
+for(let i=0;i<defs.length;i++){
+ const [name,colour,secondary,level]=defs[i],real=useReal?pack.clubs[i]:null;
+ const t={id:i,name,colour,secondary,level,cash:Math.round(550000+level*10500),w:0,d:0,l:0,pf:0,pa:0,points:0,squadLimit:Math.max(32,real?(real.players?.length??0)+2:32),source:real?.source??null,sourceId:real?.id??null,previousPerformance:real?.performance??null};s.teams.push(t);
+ if(real){
+  const seen=new Set();
+  for(const fact of real.players??[]){if(seen.has(fact.id)||s.players.some(x=>x.sourceId===fact.id))continue;seen.add(fact.id);
+   const role=fact.positions?.find(x=>roles.includes(x))??pick(s,roles),pl=player(s,s.nextId++,i,role,level+int(s,-7,9));pl.name=fact.name;pl.sourceId=fact.id;pl.fact={...fact};pl.real=true;pl.roleEstimated=!fact.positions?.length;
+   if(Number.isFinite(fact.age)&&fact.age>=17&&fact.age<=60)pl.age=fact.age;else pl.ageEstimated=true;
+   const apps=fact.reportedCareerAppearances??fact.clubAppearances;if(Number.isFinite(apps)){pl.experience=clamp(apps*.40,0,100);const experienceBoost=clamp(Math.round((Math.log1p(apps)-3)*1.6),-3,5);pl.ability=clamp(pl.ability+experienceBoost,20,198);pl.composure=clamp(pl.composure+Math.round(experienceBoost/2),1,20);}
+   const known=(fact.careerStats?.reportedClubStints??[]).filter(x=>Number.isFinite(x.appearances)&&x.appearances>0&&Number.isFinite(x.tries));const recent=known.slice(-2),games=recent.reduce((n,x)=>n+x.appearances,0);if(games>=12){const ratio=recent.reduce((n,x)=>n+x.tries,0)/games,baseline={WG:.36,CE:.21,FB:.25,SO:.14,SH:.10,PR:.06,SR:.10,HK:.10,LF:.08}[role]??.10;const factor=clamp(Math.round((ratio-baseline)*4),-1,2);pl.offball=clamp(pl.offball+factor,1,20);pl.handling=clamp(pl.handling+Math.max(0,factor-1),1,20);}const kicks=recent.reduce((n,x)=>n+(x.goals??0),0);if(fact.goalKicker||games>=12&&kicks/games>.65)pl.kicking=clamp(pl.kicking+2,1,20);if(fact.captain)pl.leadership=clamp(pl.leadership+2,1,20);pl.ability=clamp(pl.ability,20,198);pl.potentialAbility=clamp(pl.ability+int(s,0,pl.age<24?38:12),pl.ability,200);pl.potential=Math.round(pl.potentialAbility/2);s.players.push(pl);
+  }
+  // Only fictional placeholders fill genuine gaps, with explicit labeling.
+  while(roster(s,i).length<24){const rr=roles.concat(bench),r=rr[roster(s,i).length%rr.length],pl=player(s,s.nextId++,i,r,level-10);pl.filler=true;s.players.push(pl);}
+ }else{const rr=roles.concat(bench,['FB','WG','SO','SH','PR','SR','LF','CE','HK']);for(let j=0;j<rr.length;j++)s.players.push(player(s,s.nextId++,i,rr[j],level-int(s,j<13?0:5,j<13?6:17)));}
+}
+for(let i=0;i<28;i++){const p=player(s,s.nextId++,-1,pick(s,roles),int(s,53,77));p.filler=useReal;s.players.push(p);}
+for(const t of s.teams)t.wageBudget=Math.ceil(roster(s,t.id).reduce((n,p)=>n+p.wage,0)*1.17/1000)*1000;assignSeasonSchedule(s);s.lineup=autoLineup(s,team);if(useReal){s.captain=s.lineup.slice(0,13).map(id=>getP(s,id)).find(p=>p?.fact?.captain)?.id??null;s.kicker=s.lineup.slice(0,13).map(id=>getP(s,id)).find(p=>p?.fact?.goalKicker)?.id??null;}s.news=[{week:0,text:'Welcome to '+s.teams[team].name+'. The board expects a competitive season.'}];return prepareCareer(s);}
+
 function roster(s,id){return s.players.filter(p=>p.club===id);}
 function autoLineup(s,id){const list=roster(s,id).filter(p=>p.injury===0);const selected=[];for(const r of roles.concat(bench)){const p=list.filter(x=>!selected.includes(x.id)).sort((a,b)=>roleScore(b,r)-roleScore(a,r))[0];selected.push(p?.id??null);}return selected;}
 function validLineup(s,ids,team){return ids.length===17&&new Set(ids).size===17&&ids.every(id=>s.players.some(p=>p.id===id&&p.club===team&&p.injury===0));}
-function table(s){return [...s.teams].sort((a,b)=>b.points-a.points||(b.pf-b.pa)-(a.pf-a.pa)||b.pf-a.pf||a.name.localeCompare(b.name));}
+function table(s){return [...s.teams].sort((a,b)=>b.points-a.points||(b.pf-b.pa)-(a.pf-a.pa)||(b.pf/Math.max(1,b.pa))-(a.pf/Math.max(1,a.pa))||(b.tries??0)-(a.tries??0)||(b.goals??0)-(a.goals??0)||(b.drops??0)-(a.drops??0)||a.name.localeCompare(b.name));}
 function startMatch(s,f,userLineup=true){
-const m={seed:(s.seed+f.h*1279+f.a*391+107*s.week)>>>0,h:f.h,a:f.a,clock:0,score:[0,0],pos:0,x:20,tackle:0,events:[],finished:false,half:false,stats:[{tries:0,goals:0,penalty:0,drop:0,metres:0,tackles:0,errors:0,sets:0,breaks:0,possession:0},{tries:0,goals:0,penalty:0,drop:0,metres:0,tackles:0,errors:0,sets:0,breaks:0,possession:0}],lineups:[],energy:{},ps:{},tactics:[],changes:[0,0],log:[]};
-for(const t of [f.h,f.a]){const initial=t===s.team&&userLineup&&validLineup(s,s.lineup,t)?s.lineup.slice():autoLineup(s,t);const pool=roster(s,t);for(let j=0;j<17;j++){if(!initial[j])initial[j]=pool.find(p=>!initial.includes(p.id))?.id??null;}m.lineups.push(initial);m.tactics.push(t===s.team&&userLineup?{...s.tactics}:{attack:'balanced',defence:'balanced',kick:'territory'});for(const id of initial){const p=s.players.find(p=>p.id===id);if(p){m.energy[id]=p.fitness;m.ps[id]={tries:0,goals:0,metres:0,tackles:0,errors:0,minutes:0,played:false};}}}
-m.pos=int(m,0,1);return m;}
+const m={seed:(s.seed+f.h*1279+f.a*391+107*s.week)>>>0,h:f.h,a:f.a,clock:0,endClock:4800,goldenAllowed:s.format==='sl2027',golden:false,stage:f.stage??'league',knockout:['eliminator','semi','grandfinal'].includes(f.stage),neutral:!!f.neutral,score:[0,0],pos:0,x:20,tackle:0,events:[],finished:false,half:false,stats:[{tries:0,goals:0,penalty:0,drop:0,metres:0,tackles:0,errors:0,sets:0,breaks:0,possession:0},{tries:0,goals:0,penalty:0,drop:0,metres:0,tackles:0,errors:0,sets:0,breaks:0,possession:0}],lineups:[],energy:{},ps:{},tactics:[],changes:[0,0],log:[]};
+for(const t of [f.h,f.a]){const initial=t===s.team&&userLineup&&validLineup(s,s.lineup,t)?s.lineup.slice():autoLineup(s,t);const pool=roster(s,t);for(let j=0;j<17;j++){if(!initial[j])initial[j]=pool.find(p=>!initial.includes(p.id))?.id??null;}m.lineups.push(initial);m.tactics.push(t===s.team&&userLineup?{...s.tactics}:{attack:['balanced','direct','wide'][t%3],defence:['balanced','rush','hold'][t%3],kick:t%3===2?'attacking':'territory'});for(const id of initial){const p=s.players.find(p=>p.id===id);if(p){m.energy[id]=p.fitness;m.ps[id]={tries:0,goals:0,metres:0,tackles:0,errors:0,minutes:0,played:false};}}}
+m.pos=int(m,0,1);P.build(s,m,profileHelpers());return m;}
 const teamId=(m,i)=>i?m.a:m.h;
-function getP(s,id){return s.players.find(p=>p.id===id);}
-function active(s,m,i){return m.lineups[i].slice(0,13).map(id=>getP(s,id)).filter(Boolean);}
-function eff(p,m,k){return p? p[k]*(.58+.42*(m.energy[p.id]??p.fitness)/100)*(.85+.15*p.morale/100):9;}
-function avg(ps,m,k){return ps.length?ps.reduce((n,p)=>n+eff(p,m,k),0)/ps.length:9;}
-function choose(s,m,i,which){const ps=active(s,m,i);let weights=ps.map(p=>which==='carry'?(['PR','SR','LF'].includes(p.role)?2.3:['WG','CE','FB'].includes(p.role)?1.4:.6):which==='kick'?(['SH','SO','FB'].includes(p.role)?5:.05):which==='tackle'?(['PR','SR','LF','HK'].includes(p.role)?2:1):(['SH','SO','HK'].includes(p.role)?3:1));let r=rng(m)*weights.reduce((a,b)=>a+b,0);return ps.find((p,j)=>(r-=weights[j])<=0)||ps[0];}
-function event(m,text,kind='play',player=null){let e={minute:Math.min(80,Math.floor(m.clock/60)+1),text,kind,side:m.pos,x:Math.round(m.x),tackle:m.tackle,score:m.score.slice(),player};m.events.push(e);return e;}
-function turn(m,x){m.pos=1-m.pos;m.x=clamp(x,1,90);m.tackle=0;}
-function addstat(m,p,k,v){if(p&&m.ps[p.id])m.ps[p.id][k]+=v;}
-function scoreTry(s,m,p){const i=m.pos,k=choose(s,m,i,'kick');m.score[i]+=4;m.stats[i].tries++;addstat(m,p,'tries',1);let e=event(m,p.name+' scores! TRY for '+s.teams[teamId(m,i)].name,'try',p.id);if(rng(m)<clamp(.42+eff(k,m,'kicking')*.027,.35,.92)){m.score[i]+=2;m.stats[i].goals++;addstat(m,k,'goals',1);event(m,k.name+' converts.','goal',k.id);}else event(m,k.name+' misses the conversion.','miss',k.id);m.clock+=55;m.x=23;m.pos=1-i;m.tackle=0;return e;}
-function interchange(s,m,i,a,b){if(m.finished||m.changes[i]>=8||a<0||a>=13||b<13||b>=17)return false;const ids=m.lineups[i],p=getP(s,ids[a]),q=getP(s,ids[b]);if(!q||q.injury>0||!p)return false;[ids[a],ids[b]]=[ids[b],ids[a]];m.changes[i]++;event(m,s.teams[teamId(m,i)].name+': '+q.name+' replaces '+p.name,'sub',q.id);return true;}
-function coachAI(s,m,i){const t=m.tactics[i],diff=m.score[i]-m.score[1-i];if(m.clock>3600){t.attack=diff<-5?'wide':diff>6?'direct':'balanced';t.kick=diff>6?'territory':'attacking';}if(m.changes[i]<8&&m.clock>1100){const ids=m.lineups[i],a=ids.slice(0,13).map((id,j)=>({j,n:m.energy[id]??100})).sort((x,y)=>x.n-y.n)[0];const b=ids.slice(13).map((id,j)=>({j:j+13,p:getP(s,id),n:m.energy[id]??100})).filter(z=>z.p&&z.n>a.n+12).sort((x,y)=>roleScore(y.p,roles[a.j])-roleScore(x.p,roles[a.j]))[0];if(a.n<72&&b)interchange(s,m,i,a.j,b.j);}}
-function step(s,m,autoUser=false){
-if(m.finished)return null;
-if(m.clock>=4800){m.clock=4800;m.finished=true;return event(m,'Full time.','full');}
-if(!m.half&&m.clock>=2400){m.half=true;m.clock=2400;m.pos=1-m.pos;m.x=20;m.tackle=0;return event(m,'Half time.','half');}
-for(let i=0;i<2;i++)if(autoUser||teamId(m,i)!==s.team)coachAI(s,m,i);
-const i=m.pos,j=1-i,t=m.tactics[i],def=m.tactics[j].defence,attack=active(s,m,i),defend=active(s,m,j),p=choose(s,m,i,'carry'),d=choose(s,m,j,'tackle'),k=choose(s,m,i,'kick');
-if(!p||!d||!k){m.clock=4800;return event(m,'Match abandoned: incomplete squad.','full');}
-let dt=int(m,17,26);m.clock=Math.min(4800,m.clock+dt);m.stats[i].possession+=dt;
-for(let q=0;q<2;q++)for(const id of m.lineups[q]){const pl=getP(s,id);if(!pl)continue;const on=m.lineups[q].indexOf(id)<13;m.energy[id]=clamp(m.energy[id]+(on?-(.30+(20-pl.stamina)*.016):.46),22,100);if(on){m.ps[id].minutes+=dt/60;m.ps[id].played=true;}}
-const quality=(avg(attack,m,'power')+avg(attack,m,'handling')+avg(attack,m,'passing'))/3-avg(defend,m,'tackle')+(i===0?.45:0);
-const roll=rng(m),discipline=avg(defend,m,'discipline'),err=clamp(.042+(12-avg(attack,m,'handling'))*.006+(t.attack==='wide'?.012:0),.02,.105);
-if(roll<err){m.stats[i].errors++;addstat(m,p,'errors',1);const e=event(m,p.name+' knocks on. Scrum to the opposition.','error',p.id);turn(m,100-m.x);return e;}
-if(roll<err+clamp(.021+(12-discipline)*.003+(def==='rush'?.014:0),.01,.06)){const e=event(m,'Penalty to '+s.teams[teamId(m,i)].name+' for a defensive infringement.','penalty');if(m.x>72&&m.score[i]<=m.score[j]+4&&rng(m)<.30){if(rng(m)<.50+eff(k,m,'kicking')*.02){m.score[i]+=2;m.stats[i].penalty++;addstat(m,k,'goals',1);event(m,k.name+' kicks a penalty goal.','goal',k.id);}m.clock+=40;turn(m,20);}else{m.x=clamp(m.x+int(m,12,25),1,92);m.tackle=0;}return e;}
-if(m.tackle===5){if(m.clock>4500&&Math.abs(m.score[i]-m.score[j])<=1&&m.x>65&&rng(m)<.55){if(rng(m)<.26+eff(k,m,'kicking')*.023){m.score[i]++;m.stats[i].drop++;event(m,k.name+' slots a drop goal!','goal',k.id);turn(m,20);return m.events.at(-1);}}if(m.x>=76&&t.kick==='attacking'&&rng(m)<.16+quality*.012){return scoreTry(s,m,pick(m,attack));}m.stats[i].sets++;const length=clamp(int(m,25,43)+Math.round(eff(k,m,'kicking')*.95),27,62),target=Math.min(99,m.x+length);const e=event(m,k.name+' kicks downfield on the last.','kick',k.id);turn(m,clamp(100-target+int(m,2,11),7,70));return e;}
-const width=t.attack==='wide',direct=t.attack==='direct';
-let metres=clamp(Math.round(5.7+quality*.65+eff(p,m,'power')*.17+int(m,-4,4)+(direct?1:0)-(def==='rush'?1.1:def==='hold'?-.5:0)),0,19);
-const breakChance=clamp(.034+quality*.006+(width?.018:0)+(eff(p,m,'pace')-10)*.003+(def==='rush'?.012:def==='hold'?-.012:0),.012,.13);
-const broke=rng(m)<breakChance;if(broke){metres+=int(m,13,34);m.stats[i].breaks++;}
-m.stats[i].metres+=metres;addstat(m,p,'metres',metres);m.x+=metres;
-if(m.x>=100 || (m.x>90&&rng(m)<clamp(.12+quality*.024+(width?.035:0),.055,.30))){m.x=100;return scoreTry(s,m,p);}
-m.stats[j].tackles++;addstat(m,d,'tackles',1);m.tackle++;if(rng(m)<.08&&eff(p,m,'handling')>10){m.x=clamp(m.x+int(m,2,7),1,98);return event(m,p.name+' offloads in the tackle.','offload',p.id);}
-return event(m,p.name+' '+(broke?'breaks the line for ':'carries for ')+metres+'m; '+d.name+' tackles. '+m.tackle+'/6',broke?'break':'play',p.id);
+const playerIndexes=new WeakMap();
+function getP(s,id){if(id==null)return undefined;let index=playerIndexes.get(s);if(!index||index.size!==s.players.length){index=new Map(s.players.map(p=>[p.id,p]));playerIndexes.set(s,index);}let result=index.get(id);if(result?.id===id)return result;if(!result||result.id!==id){index=new Map(s.players.map(p=>[p.id,p]));playerIndexes.set(s,index);return index.get(id);}}
+const PROFILE_HELPERS={getP,rating,fit,rng};function profileHelpers(){return PROFILE_HELPERS;}
+function ensureMatch(s,m){
+ if(m.profileVersion!==2)P.build(s,m,profileHelpers());
+ m.lane??=1;m.origin??='restart';m.lastPasser??=null;m.unavailable??={};if(m.statSchema===3)return;m.statSchema=3;
+ for(const st of m.stats)for(const k of ['carries','passes','offloads','missed','kicks','penalties','restarts','assists','tackleBusts','goalAttempts','doubleDrop','yellow','red','injuries'])st[k]??=0;
+ for(const st of Object.values(m.ps))for(const k of ['carries','passes','offloads','missed','kicks','assists','tackleBusts','yellow','red','injuryWeeks'])st[k]??=0;
 }
-function run(s,m){let limit=600;while(!m.finished&&limit--)step(s,m,false);if(!m.finished)throw Error('match limit');return m;}
-function record(s,f,m){if(f.result)return;f.result=m.score.slice();for(let i=0;i<2;i++){const t=s.teams[teamId(m,i)],a=m.score[i],b=m.score[1-i];t.pf+=a;t.pa+=b;if(a>b){t.w++;t.points+=2}else if(a===b){t.d++;t.points++}else t.l++;for(const [id,st] of Object.entries(m.ps)){const p=getP(s,+id);if(!p||p.club!==t.id||!st.played)continue;p.appearances++;p.tries+=st.tries;p.goals+=st.goals;p.metres+=st.metres;p.tackles+=st.tackles;p.fitness=clamp(Math.round(m.energy[id]),20,100);const grade=clamp(6+st.tries*.85+st.goals*.16+st.metres/130+st.tackles/30-st.errors*.5+(a>b?.3:-.15),3,10);p.form.push(Math.round(grade*10)/10);p.form=p.form.slice(-5);p.morale=clamp(p.morale+(a>b?3:a===b?0:-3),20,100);if(rng(s)<.013+(100-p.fitness)*.00045){p.injury=int(s,1,4);if(p.club===s.team)s.news.unshift({week:s.week,text:p.name+' is injured for '+p.injury+' week(s).'});}}}}
-function advance(s){const round=s.fixtures[s.week];if(!round)return false;const f=round.find(x=>x.h===s.team||x.a===s.team);if(!s.match?.finished)return false;record(s,f,s.match);s.lastMatch=s.match;s.match=null;for(const z of round){if(!z.result)record(s,z,run(s,startMatch(s,z,false)));}for(const p of s.players){const rest=p.club===s.team&&s.training==='recovery'?32:25;p.fitness=clamp(p.fitness+rest,0,100);if(p.injury>0)p.injury--;if(p.club===s.team&&s.training==='skills'&&p.age<27&&rng(s)<.12&&rating(p)<p.potential){const k=pick(s,attrs);p[k]=clamp(p[k]+1,1,20);}}for(const t of s.teams){const wages=roster(s,t.id).reduce((n,p)=>n+p.wage,0);t.cash+=Math.round((round.some(f=>f.h===t.id)?90000:50000)+t.level*300-wages);}s.week++;if(s.week%3===0)aiRecruit(s);s.lineup=repairLineup(s);s.news=s.news.slice(0,30);return true;}
+function active(s,m,i){return m.lineups[i].slice(0,13).map(id=>getP(s,id)).filter(p=>p&&!(m.unavailable?.[p.id]>m.clock));}
+function value(s,m,i,p,action){return P.value(s,m,i,p,action,profileHelpers());}
+function select(s,m,i,action,lane=m.lane,excluded=[]){return P.choose(s,m,i,action,lane,profileHelpers(),excluded);}
+function teamAction(s,m,i,action){const ps=active(s,m,i);return ps.reduce((n,p)=>n+value(s,m,i,p,action),0)/Math.max(1,ps.length);}
+function event(m,text,kind='play',player=null,other=null){const e={minute:Math.floor(m.clock/60)+1,text,kind,side:m.pos,x:Math.round(m.x),lane:m.lane,tackle:m.tackle,score:m.score.slice(),player,other,origin:m.origin};m.events.push(e);return e;}
+function turnover(m,x,origin='handover',lane=1){m.pos=1-m.pos;m.x=clamp(x,1,95);m.tackle=0;m.lane=lane;m.origin=origin;m.lastPasser=null;}
+function addstat(m,p,k,v){if(p&&m.ps[p.id])m.ps[p.id][k]=(m.ps[p.id][k]??0)+v;}
+function addClock(m,seconds){m.clock=Math.min(m.endClock??4800,m.clock+seconds);}
+function scoreTry(s,m,p,assist=null){const i=m.pos,k=P.preferredKicker(s,m,i,profileHelpers());m.score[i]+=4;m.stats[i].tries++;addstat(m,p,'tries',1);if(assist&&assist.id!==p.id){m.stats[i].assists++;addstat(m,assist,'assists',1);}const e=event(m,p.name+' scores! TRY for '+s.teams[teamId(m,i)].name+(assist&&assist.id!==p.id?' · assist '+assist.name:''),'try',p.id,assist?.id);
+ if(m.golden)return e;m.stats[i].goalAttempts++;const chance=clamp(.46+(value(s,m,i,k,'conversion')-8)*.042-(m.lane!==1?.10:0),.24,.92);
+ if(rng(m)<chance){m.score[i]+=2;m.stats[i].goals++;addstat(m,k,'goals',1);event(m,k.name+' converts.','goal',k.id);}else event(m,k.name+' misses the conversion.','miss',k.id);
+ addClock(m,42);turnover(m,20,'restart');return e;}
+function interchange(s,m,i,a,b){if(m.finished||m.changes[i]>=(m.golden?10+Math.max(0,Math.floor((m.clock-5400)/300)):8)||a<0||a>=13||b<13||b>=17)return false;const ids=m.lineups[i],p=getP(s,ids[a]),q=getP(s,ids[b]);if(!q||q.injury>0||!p||(m.unavailable?.[q.id]>m.clock)||(m.unavailable?.[p.id]>m.clock&&m.unavailable[p.id]<99999))return false;[ids[a],ids[b]]=[ids[b],ids[a]];m.changes[i]++;event(m,s.teams[teamId(m,i)].name+': '+q.name+' replaces '+p.name,'sub',q.id);return true;}
+function coachAI(s,m,i){
+ const t=m.tactics[i],diff=m.score[i]-m.score[1-i],elapsed=m.clock;
+ if(elapsed>3450){t.attack=diff<-5?'wide':diff>8?'direct':t.attack;t.kick=diff>6?'territory':diff<-5?'attacking':t.kick;t.defence=diff<-9?'rush':diff>8?'hold':t.defence;}
+ if(m.changes[i]<(m.golden?10:8)&&elapsed>850){const ids=m.lineups[i],a=ids.slice(0,13).map((id,j)=>({j,n:m.energy[id]??100})).sort((x,y)=>x.n-y.n)[0];const b=ids.slice(13).map((id,j)=>({j:j+13,p:getP(s,id),n:m.energy[id]??100})).filter(z=>z.p&&z.n>a.n+10).sort((x,y)=>roleScore(y.p,roles[a.j])-roleScore(x.p,roles[a.j]))[0];if(a.n<75&&b)interchange(s,m,i,a.j,b.j);}
+}
+function step(s,m,autoUser=false){
+ if(m.finished)return null;
+ ensureMatch(s,m);
+ if(m.golden&&m.score[0]!==m.score[1]){m.finished=true;return event(m,'Golden point! Full time.','full');}
+ if(!m.golden&&m.clock>=4800){m.clock=4800;if(m.goldenAllowed&&m.score[0]===m.score[1]){m.golden=true;m.endClock=5100;m.extraPeriod=1;m.pos=int(m,0,1);m.x=20;m.tackle=0;m.origin='restart';return event(m,'Golden point extra time — first score wins.','half');}m.finished=true;return event(m,'Full time.','full');}
+ if(m.golden&&m.clock>=(m.endClock??5100)){if(m.extraPeriod>=2&&!m.knockout){m.finished=true;return event(m,'Golden point ended level. Full time draw.','full');}m.extraPeriod++;m.endClock+=300;turnover(m,20,'restart');return event(m,'Golden point: change ends.','half');}
+ if(!m.half&&m.clock>=2400){m.half=true;m.clock=2400;turnover(m,20,'restart');return event(m,'Half time.','half');}
+ for(let side=0;side<2;side++)if(autoUser||teamId(m,side)!==s.team)coachAI(s,m,side);
+ const i=m.pos,j=1-i,t=m.tactics[i],def=m.tactics[j].defence,team=s.teams[teamId(m,i)],defTeam=s.teams[teamId(m,j)];
+ const lane=m.lane,attacking=m.x>=70,wide=t.attack==='wide',direct=t.attack==='direct';
+ const dt=int(m,10,14);addClock(m,dt);m.stats[i].possession+=dt;
+ for(let q=0;q<2;q++)for(let z=0;z<m.lineups[q].length;z++){const id=m.lineups[q][z],pl=getP(s,id);if(!pl)continue;const on=z<13&&!(m.unavailable[id]>m.clock);const drain=(.18+(20-pl.stamina)*.010)*(q===j&&def==='rush'?1.15:1);m.energy[id]=clamp(m.energy[id]+(on?-drain:.30),22,100);if(on){m.ps[id].minutes+=dt/60;m.ps[id].played=true;}}
+ // Defensive penalty / set restart: team style and individual discipline, not a score shortcut.
+ const offender=select(s,m,j,'ruck',lane),discipline=value(s,m,j,offender,'discipline');
+ const infringement=clamp((m.goldenAllowed?.040:.026)+(13-discipline)*.0039+(def==='rush'?.014:def==='hold'?-.007:0),.010,.075);
+ if(rng(m)<infringement){
+  m.stats[j].penalties++;let e=null;
+  const cardRoll=rng(m);const cardSeverity=clamp(.045+(12-discipline)*.003+(def==='rush'?.015:0),.01,.075);
+  const serious=cardRoll<cardSeverity;if(!serious&&m.goldenAllowed&&m.x>20&&rng(m)<.62){m.stats[j].penalties--;m.stats[j].setRestartsConceded=(m.stats[j].setRestartsConceded??0)+1;m.stats[i].restarts++;m.tackle=0;m.origin='six-again';m.lastPasser=null;return event(m,'Six again! '+team.name+' receives a fresh set.','restart',offender.id);}
+  e=event(m,offender.name+' penalised at the ruck. '+team.name+' retain possession.','penalty',offender.id);
+  if(cardRoll<.0025){m.unavailable[offender.id]=99998;m.stats[j].red++;addstat(m,offender,'red',1);event(m,offender.name+' is sent off. '+defTeam.name+' down a player.','card',offender.id);}
+  else if(cardRoll<cardSeverity){m.unavailable[offender.id]=m.clock+600;m.stats[j].yellow++;addstat(m,offender,'yellow',1);event(m,offender.name+' sin-binned for ten minutes.','card',offender.id);}
+  if(attacking&&m.score[i]<=m.score[j]+4&&rng(m)<.20){const k=P.preferredKicker(s,m,i,profileHelpers());m.stats[i].goalAttempts++;if(rng(m)<clamp(.58+(value(s,m,i,k,'conversion')-9)*.034,.35,.9)){m.score[i]+=2;m.stats[i].penalty++;addstat(m,k,'goals',1);event(m,k.name+' kicks a penalty goal.','goal',k.id);}else event(m,k.name+' misses the penalty.','miss',k.id);addClock(m,28);turnover(m,20,'restart');}
+  else{m.x=clamp(m.x+int(m,10,23),1,93);m.tackle=0;m.origin='penalty';m.lastPasser=null;m.stats[i].restarts++;addClock(m,5);}
+  return e;
+ }
+ const last=m.tackle>=5;
+ // Last tackle is a real tactical decision, including a contested attacking kick.
+ if(last){
+  const k=P.preferredKicker(s,m,i,profileHelpers(),'territoryKick'),kicking=value(s,m,i,k,'territoryKick');
+  if((m.clock>4480||m.golden)&&Math.abs(m.score[i]-m.score[j])<=(m.goldenAllowed&&m.x<60?2:1)&&m.x>(m.goldenAllowed?49:64)&&rng(m)<.65){m.stats[i].kicks++;addstat(m,k,'kicks',1);if(rng(m)<clamp(.28+(value(s,m,i,k,'dropGoal')-8)*.038,.18,.80)){const points=m.goldenAllowed&&m.x<60?2:1;m.score[i]+=points;m.stats[i].drop++;if(points===2)m.stats[i].doubleDrop++;event(m,k.name+' slots a '+points+'-point drop goal!','goal',k.id);turnover(m,20,'restart');}else{event(m,k.name+' misses a drop-goal attempt.','miss',k.id);turnover(m,20,'kick');}return m.events.at(-1);}
+  m.stats[i].kicks++;addstat(m,k,'kicks',1);m.stats[i].sets++;
+  const attackingKick=m.x>70&&(t.kick==='attacking'||rng(m)<.42);
+  if(attackingKick){
+   const receiver=select(s,m,i,'support',lane,[k.id]),cover=select(s,m,j,'highBall',lane);
+   const quality=(value(s,m,i,k,'attackingKick')+value(s,m,i,receiver,'support'))/2-value(s,m,j,cover,'highBall');
+   const chance=clamp(.073+quality*.022+(m.x-70)*.0025,.035,.32);
+   event(m,k.name+' puts up an attacking kick. '+receiver.name+' contests it.','kick',k.id,receiver.id);
+   if(rng(m)<chance){m.x=100;return scoreTry(s,m,receiver,k);}
+   if(rng(m)<clamp(.13+quality*.009,.04,.24)){m.x=92;m.tackle=0;m.origin='dropout';m.stats[i].restarts++;event(m,cover.name+' forced in goal — goal-line drop-out.','restart',cover.id);return m.events.at(-1);}
+   turnover(m,int(m,8,19),'kick',lane);return m.events.at(-1);
+  }
+  const length=clamp(int(m,22,41)+Math.round(kicking*1.4),28,62),target=Math.min(100,m.x+length),chaser=select(s,m,i,'chase',lane,[k.id]),catcher=select(s,m,j,'highBall',lane);
+  if(m.x<40&&target>=89&&rng(m)<clamp(.018+(kicking-10)*.005,.008,.07)){m.x=89;m.tackle=0;m.origin='forty-twenty';m.stats[i].restarts++;return event(m,k.name+' finds touch with a 40/20!','kick',k.id);}
+  const e=event(m,k.name+' kicks '+length+'m; '+catcher.name+' gathers.','kick',k.id,catcher.id);
+  const ret=clamp(Math.round(6+value(s,m,j,catcher,'returnKick')*.55-value(s,m,i,chaser,'chase')*.30+int(m,-3,5)),2,20);
+  turnover(m,clamp(100-target,2,85),'kick',lane);m.x=clamp(m.x+ret,1,95);m.stats[j].metres+=ret;m.stats[j].carries++;addstat(m,catcher,'metres',ret);addstat(m,catcher,'carries',1);return e;
+ }
+ // Select a contextual action and specific participants. Field lanes mirror the attack.
+ const r=rng(m),shiftChance=clamp(.26+(wide?.20:direct?-.12:0)+(attacking?.09:0),.11,.68);
+ const action=r<shiftChance?'shift':r<shiftChance+.095?'dummy':'carry';
+ const newLane=action==='shift'?(lane===1?(rng(m)<.5?0:2):rng(m)<.55?1:lane):lane;
+ const carrierProfile=action==='dummy'?'dummyHalf':newLane===1?'carryMiddle':'carryEdge';
+ let carrier=select(s,m,i,carrierProfile,newLane),passer=null;
+ const tackleProfile=newLane===1?'frontTackle':'edgeTackle';
+ const defender=select(s,m,j,tackleProfile,newLane),cover=select(s,m,j,'coverTackle',newLane,[defender.id]);
+ const coverValue=value(s,m,j,cover,'coverTackle'),tackling=value(s,m,j,defender,tackleProfile);
+ const lineSpeed=teamAction(s,m,j,'lineSpeed');
+ const pressure=(def==='rush'?1.05:def==='hold'?-.15:.35)+(lineSpeed-12)*.10;
+ let supportBonus=0;
+ if(action==='shift'){
+  const passProfile=newLane!==lane?'widePass':'shortPass';
+  passer=select(s,m,i,passProfile,lane,[carrier.id]);
+  const ballControl=(value(s,m,i,passer,passProfile)+value(s,m,i,carrier,'receive'))/2;
+  const passErr=clamp(.044+(13-ballControl)*.007+pressure*.008,.010,.105);
+  m.stats[i].passes++;addstat(m,passer,'passes',1);
+  if(rng(m)<passErr){m.stats[i].errors++;addstat(m,passer,'errors',1);const e=event(m,passer.name+' throws a loose pass. Turnover.','error',passer.id,carrier.id);turnover(m,100-m.x,'error',newLane);return e;}
+  supportBonus=(value(s,m,i,passer,'decision')-10)*.16+1.0;m.lastPasser=passer.id;
+ }else m.lastPasser=null;
+ m.lane=newLane;
+ const carry=value(s,m,i,carrier,carrierProfile),handling=value(s,m,i,carrier,'receive');
+ const finish=value(s,m,i,carrier,'finishing');
+ const advantage=carry-(.67*tackling+.33*coverValue)+supportBonus+(i===0&&!m.neutral?.38:0)+(13-active(s,m,j).length)*.55;
+ const errorChance=clamp(.040+(12.5-handling)*.007+pressure*.006+(direct?-.003:0),.010,.085);
+ if(rng(m)<errorChance){m.stats[i].errors++;addstat(m,carrier,'errors',1);const e=event(m,carrier.name+' knocks on under pressure.','error',carrier.id,defender.id);turnover(m,100-m.x,'error',newLane);return e;}
+ const missChance=clamp(.10+advantage*.022+(wide&&newLane!==1?.025:0)-(def==='hold'?.018:0),.04,.30);
+ const missed=rng(m)<missChance;
+ if(missed){m.stats[j].missed++;m.stats[i].tackleBusts++;addstat(m,defender,'missed',1);addstat(m,carrier,'tackleBusts',1);}
+ const breakChance=clamp(missed? .15+advantage*.026+supportBonus*.012:.004+advantage*.002,.004,.45);
+ const broke=rng(m)<breakChance;
+ let metres=clamp(Math.round(4.42+carry*.117+advantage*.48+int(m,-4,4)+(direct&&newLane===1?.8:0)-(def==='rush'?.55:0)+(def==='hold'?.22:0)),0,17);
+ if(missed)metres+=int(m,1,4);
+ if(broke){metres+=int(m,8,24);m.stats[i].breaks++;}
+ // Advanced possession and the source of the set matter; no direct per-team score generation.
+ const remaining=100-m.x,scoringChance=clamp(.028+advantage*.014+(finish-12)*.009+(m.origin==='error'||m.origin==='penalty'||m.origin==='dropout'||m.origin==='six-again'?.025:0)+(wide&&newLane!==1?.026:0),.012,.24);
+ const crossed=metres>=remaining;const grounding=clamp(.267+(finish-tackling)*.030+(broke?.21:0)+(passer?.05:0),.15,.83);
+ const scoring=crossed?rng(m)<grounding:remaining<9&&rng(m)<scoringChance;
+ const actualMetres=Math.min(scoring?remaining:Math.max(0,remaining-1),metres);m.stats[i].metres+=actualMetres;m.stats[i].carries++;addstat(m,carrier,'metres',actualMetres);addstat(m,carrier,'carries',1);m.x+=actualMetres;
+ if(scoring){m.x=100;return scoreTry(s,m,carrier,passer);}
+ // Tackle contacts are recorded for multiple participants, not merely one per play.
+ const tackler=missed?cover:defender;
+ m.stats[j].tackles++;addstat(m,tackler,'tackles',1);
+ if(!broke&&rng(m)<.88){const second=missed?select(s,m,j,tackleProfile,newLane,[cover.id,defender.id]):cover;m.stats[j].tackles++;addstat(m,second,'tackles',1);}
+ if(!broke&&newLane===1&&rng(m)<.32){const third=select(s,m,j,'ruck',newLane,[defender.id,cover.id]);if(third){m.stats[j].tackles++;addstat(m,third,'tackles',1);}}
+ if(rng(m)<.0019+(100-(m.energy[carrier.id]??100))*.000014){const injured=carrier,spot=m.lineups[i].indexOf(injured.id),weeks=int(m,1,4);m.stats[i].injuries++;m.ps[injured.id].injuryWeeks=weeks;m.unavailable[injured.id]=99999;event(m,injured.name+' injured in contact.','injury',injured.id);const replacement=m.lineups[i].slice(13).map((id,j)=>({j:j+13,p:getP(s,id)})).filter(x=>x.p&&!(m.unavailable[x.p.id]>m.clock)&&!x.p.injury).sort((a,b)=>roleScore(b.p,roles[spot])-roleScore(a.p,roles[spot]))[0];if(replacement&&m.changes[i]<(m.golden?10:8))interchange(s,m,i,spot,replacement.j);}
+ const offChance=clamp(.035+(value(s,m,i,carrier,'offload')-10)*.006+advantage*.006,.012,.13);
+ if(m.tackle<5&&rng(m)<offChance){const support=select(s,m,i,'support',newLane,[carrier.id]);const receive=value(s,m,i,support,'receive');if(rng(m)<clamp(.75+(receive-10)*.022,.55,.92)){m.stats[i].offloads++;addstat(m,carrier,'offloads',1);const extra=Math.min(100-m.x,int(m,2,6));m.x+=extra;m.stats[i].metres+=extra;addstat(m,support,'metres',extra);if(m.x>=100)return scoreTry(s,m,support,carrier);m.lastPasser=carrier.id;return event(m,carrier.name+' offloads to '+support.name+' after '+actualMetres+'m.','offload',carrier.id,support.id);}else{m.stats[i].errors++;addstat(m,carrier,'errors',1);const e=event(m,carrier.name+' loses the attempted offload.','error',carrier.id);turnover(m,100-m.x,'error',newLane);return e;}}
+ m.tackle++;return event(m,(passer?passer.name+' shifts to ':'')+carrier.name+(broke?' breaks the line for ':missed?' busts a tackle for ':' carries for ')+actualMetres+'m; '+tackler.name+' stops him. '+m.tackle+'/6',broke?'break':missed?'bust':'play',carrier.id,tackler.id);
+}
+function run(s,m){let limit=1000;while(!m.finished&&limit--)step(s,m,false);if(!m.finished)throw Error('match limit');return m;}
+
+function record(s,f,m){if(f.result)return;f.result=m.score.slice();f.golden=!!m.golden;if(m.score[0]!==m.score[1])f.winner=m.score[0]>m.score[1]?f.h:f.a;const league=!['eliminator','semi','grandfinal'].includes(f.stage);for(let i=0;i<2;i++){const t=s.teams[teamId(m,i)],a=m.score[i],b=m.score[1-i];if(league){t.pf+=a;t.pa+=b;t.tries=(t.tries??0)+m.stats[i].tries;t.goals=(t.goals??0)+m.stats[i].goals+m.stats[i].penalty;t.drops=(t.drops??0)+m.stats[i].drop;if(a>b){t.w++;t.points+=2}else if(a===b){t.d++;t.points++}else t.l++;}for(const [id,st] of Object.entries(m.ps)){const p=getP(s,+id);if(!p||p.club!==t.id||!st.played)continue;p.appearances++;P.ensure(p,rating);p.settled=clamp(p.settled+1.8+p.adaptability*.12,0,100);p.experience=clamp(p.experience+.65,0,100);for(const k of ['carries','passes','offloads','missed','kicks','assists','tackleBusts'])p[k]=(p[k]??0)+(st[k]??0);p.tries+=st.tries;p.goals+=st.goals;p.metres+=st.metres;p.tackles+=st.tackles;p.fitness=clamp(Math.round(m.energy[id]),20,100);const grade=clamp(6+st.tries*.85+st.goals*.16+st.metres/130+st.tackles/30-st.errors*.5+(a>b?.3:-.15),3,10);p.form.push(Math.round(grade*10)/10);p.form=p.form.slice(-5);p.morale=clamp(p.morale+(a>b?3:a===b?0:-3),20,100);if(st.injuryWeeks>0||rng(s)<.006+(100-p.fitness)*.00022){p.injury=st.injuryWeeks||int(s,1,3);if(p.club===s.team)s.news.unshift({week:s.week,text:p.name+' is injured for '+p.injury+' week(s).'});}}}}
+function advance(s){const round=s.fixtures[s.week];if(!round)return false;const f=round.find(x=>x.h===s.team||x.a===s.team);if(f){if(!s.match?.finished)return false;record(s,f,s.match);s.lastMatch=s.match;s.match=null;}else if(s.match)return false;for(const z of round){if(!z.result)record(s,z,run(s,startMatch(s,z,false)));}for(const p of s.players){const rest=p.club===s.team&&s.training==='recovery'?32:25;p.fitness=clamp(p.fitness+rest,0,100);if(p.injury>0)p.injury--;if(p.club===s.team&&s.training==='skills'&&p.age<27&&rng(s)<.12&&rating(p)<p.potential){const k=pick(s,attrs);p[k]=clamp(p[k]+1,1,20);p.ability=clamp(p.ability+1,20,p.potentialAbility);}}for(const t of s.teams){const wages=roster(s,t.id).reduce((n,p)=>n+p.wage,0);t.cash+=Math.round((round.some(f=>f.h===t.id)?90000:50000)+t.level*300-wages);}if(s.format==='sl2027'&&s.week<s.regularRounds){const played=new Set(round.flatMap(x=>[x.h,x.a]));for(const t of s.teams)if(!played.has(t.id)){const pts=s.week===s.magicRound?1:2;t.points+=pts;t.byePoints=(t.byePoints??0)+pts;}}s.week++;appendPlayoffs(s);if(s.week%3===0)aiRecruit(s);processManagement(s);s.lineup=repairLineup(s);s.news=s.news.slice(0,30);return true;}
+function simRound(s){const round=s.fixtures[s.week];if(!round)return false;const f=round.find(x=>x.h===s.team||x.a===s.team);if(f){if(!s.match)s.match=startMatch(s,f);run(s,s.match);}return advance(s);}
 function aiRecruit(s){
   const buyers=s.teams.filter(t=>t.id!==s.team).sort((a,b)=>a.points-b.points||a.level-b.level);
   for(const t of buyers.slice(0,3)){
     const ps=roster(s,t.id),wages=ps.reduce((n,p)=>n+p.wage,0);
     if(ps.length>=29||t.cash<40000)continue;
     const needs=[...new Set(roles)].map(r=>({r,best:Math.max(0,...ps.filter(p=>p.role===r).map(p=>rating(p)))})).sort((a,b)=>a.best-b.best);
-    const weak=needs[0],options=s.players.filter(p=>p.club!==s.team&&p.club!==t.id&&p.role===weak.r&&rating(p)>weak.best+2&&(p.club<0||roster(s,p.club).length>24)&&wages+p.wage<65000);
+    const weak=needs[0],options=s.players.filter(p=>p.club!==s.team&&p.club!==t.id&&p.role===weak.r&&rating(p)>weak.best+2&&(p.club<0||roster(s,p.club).length>24)&&wages+p.wage<(t.wageBudget??65000));
     const target=options.sort((a,b)=>(rating(b)-rating(a))*1000+(a.value-b.value)*.03)[0];
     if(!target)continue;
     const fee=target.club<0?Math.round(target.value*.08):target.value;
     if(fee>t.cash*.35)continue;
     if(target.club>=0)s.teams[target.club].cash+=fee;
-    t.cash-=fee;target.club=t.id;target.contract=3;
+    t.cash-=fee;target.club=t.id;target.contract=3;target.settled=58;if(s.shortlist?.includes(target.id))s.news.unshift({week:s.week,text:'Shortlist alert: '+t.name+' has signed '+target.name+'.'});
     s.news.unshift({week:s.week,text:t.name+' signs '+target.name+' ('+target.role+').'});
   }
 }
@@ -87,10 +232,70 @@ function renew(s,id){
  if(s.teams[s.team].cash<cost)return 'Insufficient funds.';
  s.teams[s.team].cash-=cost;p.contract=4;p.morale=clamp(p.morale+5,20,100);return true;
 }
+function prepareCareer(s){
+ s.format??='classic';s.regularRounds??=s.fixtures.length;s.magicRound??=-1;s.shortlist??=[];s.scouting??=[];s.reports??={};s.negotiations??=[];s.transferListings??=[];s.financeHistory??=[];s.board??={confidence:70,expectation:Math.min(s.teams.length,Math.max(1,s.teams[s.team].previousPerformance?.rank??Math.round((85-s.teams[s.team].level)*.63))),lastReview:0};
+ s.captain??=null;s.kicker??=null;for(const t of s.teams){t.wageBudget??=Math.ceil(roster(s,t.id).reduce((n,p)=>n+p.wage,0)*1.17/1000)*1000;}
+ for(const p of s.players)P.ensure(p,rating);
+ return s;
+}
+function shortlist(s,id){prepareCareer(s);if(s.shortlist.includes(id)){s.shortlist=s.shortlist.filter(x=>x!==id);return false;}if(s.shortlist.length>=16)return 'Shortlist is full (16).';s.shortlist.push(id);return true;}
+function scout(s,id){prepareCareer(s);const p=getP(s,id);if(!p||p.club===s.team)return 'Not a recruitment target.';if(s.scouting.some(x=>x.id===id))return 'Scout report already requested.';if(s.scouting.length>=5)return 'All five scouts are busy.';s.scouting.push({id,due:s.week+1,season:s.season});s.news.unshift({week:s.week,text:'Scout assigned to '+p.name+'.'});return true;}
+function approach(s,id,fee){prepareCareer(s);const p=getP(s,id),t=s.teams[s.team];if(!p||p.club===s.team)return 'Invalid recruitment target.';if(s.negotiations.some(n=>n.id===id&&['club','counter','contract','player'].includes(n.status)))return 'An active negotiation already exists.';fee=Math.round(Number(fee));if(!Number.isFinite(fee)||fee<0||fee>t.cash)return 'Invalid offer or insufficient funds.';const n={id,from:p.club,fee:p.club<0?0:fee,status:p.club<0?'contract':'club',due:s.week+1,season:s.season,asking:null,wage:p.wage,term:3,minimumAppearances:false};s.negotiations.push(n);s.news.unshift({week:s.week,text:p.club<0?'Contract talks opened with '+p.name+'.':'Bid submitted for '+p.name+'.'});return true;}
+function offerRenewal(s,id){
+ prepareCareer(s);const p=getP(s,id);if(!p||p.club!==s.team)return 'Not your player.';
+ if(s.negotiations.some(n=>n.id===id&&['club','counter','contract','player'].includes(n.status)))return 'An active negotiation already exists.';
+ s.negotiations.push({id,from:p.club,fee:0,renewal:true,status:'contract',due:s.week+1,season:s.season,wage:Math.round(p.wage*1.04/50)*50,term:p.age>30?2:3});
+ return true;
+}
+function releasePlayer(s,id){
+ const p=getP(s,id),t=s.teams[s.team];if(!p||p.club!==s.team||roster(s,s.team).length<=22)return 'Keep at least 22 squad players.';
+ const fee=Math.round(p.wage*p.contract*52*.5);if(t.cash<fee)return 'Insufficient funds to pay the contract settlement.';
+ t.cash-=fee;p.club=-1;p.contract=1;p.settled=0;s.lineup=repairLineup(s);s.news.unshift({week:s.week,text:p.name+' released; settlement £'+fee.toLocaleString('en-GB')+'.'});return true;
+}
+function counterBid(s,id,fee){prepareCareer(s);const n=s.negotiations.find(n=>n.id===id&&n.status==='counter');if(!n)return 'No counter-offer.';fee=Math.round(Number(fee));if(!Number.isFinite(fee)||fee<0||fee>s.teams[s.team].cash)return 'Invalid offer or insufficient funds.';n.fee=fee;n.status='club';n.due=s.week+1;n.season=s.season;return true;}
+function contractOffer(s,id,wage,term){prepareCareer(s);const n=s.negotiations.find(n=>n.id===id&&n.status==='contract'),p=getP(s,id);if(!n||!p)return 'No contract talks.';wage=Math.round(Number(wage));term=Math.round(Number(term));if(!Number.isFinite(wage)||wage<100||wage>10000||term<1||term>5)return 'Enter a valid wage and 1–5 year term.';n.offerWage=wage;n.offerTerm=term;n.status='player';n.due=s.week+1;n.season=s.season;return true;}
+function withdraw(s,id){prepareCareer(s);const n=s.negotiations.find(x=>x.id===id&&['club','counter','contract','player'].includes(x.status));if(!n)return false;n.status='withdrawn';return true;}
+function listSale(s,id){prepareCareer(s);const p=getP(s,id);if(!p||p.club!==s.team||roster(s,s.team).length<=22)return 'Keep at least 22 players.';if(s.transferListings.some(x=>x.id===id&&['listed','offer'].includes(x.status)))return 'Player already listed.';s.transferListings.push({id,status:'listed',due:s.week+1,season:s.season});s.news.unshift({week:s.week,text:p.name+' made available for transfer.'});return true;}
+function acceptSale(s,id){prepareCareer(s);const l=s.transferListings.find(x=>x.id===id&&x.status==='offer'),p=getP(s,id);if(!l||!p||p.club!==s.team)return 'Offer no longer available.';const b=s.teams[l.buyer],t=s.teams[s.team];if(!b||b.cash<l.fee||roster(s,s.team).length<=22)return 'Transfer no longer possible.';b.cash-=l.fee;t.cash+=l.fee;p.club=b.id;p.contract=3;p.settled=58;s.lineup=repairLineup(s);l.status='completed';s.news.unshift({week:s.week,text:b.name+' signed '+p.name+' for £'+l.fee.toLocaleString('en-GB')+'.'});return true;}
+function completeTransfer(s,n,p){
+ const t=s.teams[s.team];if(n.renewal){if(p.club!==s.team||roster(s,s.team).reduce((n,x)=>n+x.wage,0)-p.wage+n.offerWage>(t.wageBudget??75000))return false;p.wage=n.offerWage;p.contract=n.offerTerm;p.morale=clamp(p.morale+5,0,100);return true;}if(t.cash<n.fee||roster(s,s.team).length>=Math.max(32,t.squadLimit??32)||roster(s,s.team).reduce((a,x)=>a+x.wage,0)+n.offerWage>(t.wageBudget??75000)||p.club!==n.from)return false;
+ if(p.club>=0){if(roster(s,p.club).length<=22)return false;s.teams[p.club].cash+=n.fee;}
+ t.cash-=n.fee;p.club=s.team;p.wage=n.offerWage;p.contract=n.offerTerm;p.settled=55;p.morale=77;s.shortlist=s.shortlist.filter(x=>x!==p.id);s.lineup=repairLineup(s);return true;
+}
+function processManagement(s){
+ prepareCareer(s);
+ for(const sc of s.scouting.filter(x=>x.season===s.season&&x.due<=s.week)){
+  const p=getP(s,sc.id);if(!p)continue;
+  const suitability=rating(p),uncertainty=int(s,2,5),estimate=clamp(suitability+int(s,-uncertainty,uncertainty),1,99);
+  const target=s.teams[s.team].level;
+  s.reports[p.id]={round:s.week,estimate,range:[Math.max(1,estimate-uncertainty),Math.min(99,estimate+uncertainty)],verdict:estimate>=target+4?'Highly recommended':estimate>=target-4?'Recommended':'Squad depth',potential:p.age<24&&p.potentialAbility>p.ability+15?'Good development prospects':'Limited growth expected'};
+  s.news.unshift({week:s.week,text:'Scout report: '+p.name+' — '+s.reports[p.id].verdict+'.'});
+ }
+ s.scouting=s.scouting.filter(x=>x.season!==s.season||x.due>s.week);
+ for(const n of s.negotiations.filter(x=>x.season===s.season&&x.due<=s.week)){
+  const p=getP(s,n.id);if(!p||p.club!==n.from){if(['club','counter','contract','player'].includes(n.status)){n.status='unavailable';s.news.unshift({week:s.week,text:'Transfer target is no longer available.'});}continue;}
+  if(n.status==='club'){
+   const seller=s.teams[p.club],count=roster(s,p.club).filter(x=>x.role===p.role).length;
+   const minimum=Math.round(p.value*(count<2?1.35:count>3?.85:1.00)/1000)*1000;
+   n.asking=minimum;
+   if(roster(s,p.club).length<=22){n.status='rejected';s.news.unshift({week:s.week,text:seller.name+' will not sell '+p.name+' due to squad needs.'});}
+   else if(n.fee<minimum*.65){n.status='rejected';s.news.unshift({week:s.week,text:seller.name+' rejected your bid for '+p.name+'.'});}
+   else if(n.fee<minimum){n.status='counter';s.news.unshift({week:s.week,text:seller.name+' requests £'+minimum.toLocaleString('en-GB')+' for '+p.name+'.'});}
+   else{const interest=s.teams[s.team].level-seller.level+(p.age>29?4:0)+(count>3?3:0);if(interest< -14&&rng(s)<.65){n.status='rejected';s.news.unshift({week:s.week,text:p.name+' is not interested in moving.'});}else{n.status='contract';n.wage=Math.round(p.wage*(1.04+Math.max(0,-interest)*.006)/50)*50;n.term=p.age>30?2:3;s.news.unshift({week:s.week,text:'Club accepts bid for '+p.name+'. Negotiate personal terms.'});}}
+  }else if(n.status==='player'){
+   if(n.offerWage<n.wage||n.offerTerm<n.term-1){n.status='contract';n.wage=Math.round(n.wage*1.01/50)*50;s.news.unshift({week:s.week,text:p.name+' declined your personal terms; talks remain open.'});}
+   else if(completeTransfer(s,n,p)){n.status='completed';s.news.unshift({week:s.week,text:(n.renewal?'Renewed ':'Signed ')+p.name+' on a '+n.offerTerm+'-year deal.'});}else{n.status='rejected';s.news.unshift({week:s.week,text:'Signing could not be completed within your wage or transfer budget.'});}
+  }
+ }
+ for(const l of s.transferListings.filter(x=>x.status==='listed'&&x.season===s.season&&x.due<=s.week)){const p=getP(s,l.id);if(!p||p.club!==s.team){l.status='unavailable';continue;}const buyers=s.teams.filter(t=>t.id!==s.team&&t.cash>p.value*.75&&roster(s,t.id).length<(t.squadLimit??32)&&roster(s,t.id).filter(q=>q.role===p.role).length<=3).sort((a,b)=>b.cash-a.cash);if(buyers.length){l.status='offer';l.buyer=buyers[0].id;l.fee=Math.round(p.value*(.68+rng(s)*.18)/1000)*1000;s.news.unshift({week:s.week,text:buyers[0].name+' offers £'+l.fee.toLocaleString('en-GB')+' for '+p.name+'.'});}else l.due=s.week+2;}
+ if(s.week%4===0){const rank=table(s).findIndex(t=>t.id===s.team)+1,t=s.teams[s.team],balance=t.cash,rankDiff=s.board.expectation-rank;s.board.confidence=clamp(s.board.confidence+clamp(rankDiff,-6,6)+(balance<0?-10:balance<100000?-4:2),0,100);s.board.lastReview=s.week;s.financeHistory.unshift({season:s.season,round:s.week,cash:balance,wages:roster(s,s.team).reduce((n,p)=>n+p.wage,0),rank,confidence:s.board.confidence});s.news.unshift({week:s.week,text:'Monthly board review: confidence '+s.board.confidence+'%. '+(rank<=s.board.expectation?'Results meet expectations.':'Results below expectations.')});}
+ s.negotiations=s.negotiations.slice(-40);s.transferListings=s.transferListings.slice(-40);s.financeHistory=s.financeHistory.slice(0,24);
+}
+
 function repairLineup(s){const safe=autoLineup(s,s.team),old=s.lineup.slice();return old.length===17&&validLineup(s,old,s.team)?old:safe;}
-function sign(s,id){const p=getP(s,id),t=s.teams[s.team];if(!p||p.club===s.team||roster(s,s.team).length>=32)return 'Squad full or unavailable.';if(p.club>=0&&roster(s,p.club).length<22)return 'Club refuses: not enough players.';const fee=p.club===-1?Math.round(p.value*.08):p.value;if(t.cash<fee)return 'Not enough transfer budget.';if(roster(s,s.team).reduce((n,x)=>n+x.wage,0)+p.wage>65000)return 'Weekly wage budget exceeded.';if(p.club>=0)s.teams[p.club].cash+=fee;t.cash-=fee;p.club=s.team;p.contract=3;p.morale=75;s.news.unshift({week:s.week,text:'Signed '+p.name+' for £'+fee.toLocaleString('en-GB')+'.'});return true;}
-function sell(s,id){const p=getP(s,id),t=s.teams[s.team];if(!p||p.club!==s.team||roster(s,s.team).length<=22)return 'Keep at least 22 players.';let buyers=s.teams.filter(q=>q.id!==s.team&&q.cash>=p.value*.72&&roster(s,q.id).length<31).sort((a,b)=>a.cash-b.cash);if(!buyers.length)return 'No affordable offers.';let b=buyers[0],fee=Math.round(p.value*.72/1000)*1000;b.cash-=fee;t.cash+=fee;p.club=b.id;p.contract=3;s.lineup=repairLineup(s);s.news.unshift({week:s.week,text:b.name+' signed '+p.name+' for £'+fee.toLocaleString('en-GB')+'.'});return true;}
-function newSeason(s){if(s.week<s.fixtures.length||s.match)return false;const champion=table(s)[0];s.history.unshift({season:s.season,champion:champion.name,position:table(s).findIndex(t=>t.id===s.team)+1});s.season++;s.week=0;for(const t of s.teams){t.w=t.d=t.l=t.pf=t.pa=t.points=0;t.cash+=180000;}for(const p of s.players){p.age++;p.appearances=p.tries=p.goals=p.metres=p.tackles=0;p.form=[];p.fitness=100;p.injury=0;p.contract--;if(p.age>=35&&rng(s)<.4){const q=player(s,s.nextId++,p.club,p.role,int(s,49,64),true);Object.assign(p,q);}else{for(const k of attrs)if(rng(s)<.22)p[k]=clamp(p[k]+(p.age<25&&rating(p)<p.potential?1:p.age>31?-1:0),2,20);if(p.contract<=0){if(p.club===s.team&&roster(s,s.team).length>22){p.club=-1;p.contract=1;s.news.unshift({week:0,text:p.name+' has left at the end of his contract.'});}else p.contract=2;}}}s.fixtures=fixtures(s.teams);s.lineup=autoLineup(s,s.team);s.lastMatch=null;s.news.unshift({week:0,text:'A fresh season begins. Last champion: '+champion.name+'.'});return true;}
-const api={roles,bench,attrs,clubDefs,rating,fit,roleScore,roster,newGame,autoLineup,validLineup,table,startMatch,step,run,interchange,advance,sign,sell,renew,newSeason,record,getP,teamId};if(typeof module!=='undefined')module.exports=api;root.Rugby=api;
+function sign(s,id){const p=getP(s,id),t=s.teams[s.team];if(!p||p.club===s.team||roster(s,s.team).length>=(t.squadLimit??32))return 'Squad full or unavailable.';if(p.club>=0&&roster(s,p.club).length<22)return 'Club refuses: not enough players.';const fee=p.club===-1?Math.round(p.value*.08):p.value;if(t.cash<fee)return 'Not enough transfer budget.';if(roster(s,s.team).reduce((n,x)=>n+x.wage,0)+p.wage>(t.wageBudget??65000))return 'Weekly wage budget exceeded.';if(p.club>=0)s.teams[p.club].cash+=fee;t.cash-=fee;p.club=s.team;p.contract=3;p.morale=75;p.settled=58;s.news.unshift({week:s.week,text:'Signed '+p.name+' for £'+fee.toLocaleString('en-GB')+'.'});return true;}
+function sell(s,id){const p=getP(s,id),t=s.teams[s.team];if(!p||p.club!==s.team||roster(s,s.team).length<=22)return 'Keep at least 22 players.';let buyers=s.teams.filter(q=>q.id!==s.team&&q.cash>=p.value*.72&&roster(s,q.id).length<(q.squadLimit??32)).sort((a,b)=>a.cash-b.cash);if(!buyers.length)return 'No affordable offers.';let b=buyers[0],fee=Math.round(p.value*.72/1000)*1000;b.cash-=fee;t.cash+=fee;p.club=b.id;p.contract=3;p.settled=58;s.lineup=repairLineup(s);s.news.unshift({week:s.week,text:b.name+' signed '+p.name+' for £'+fee.toLocaleString('en-GB')+'.'});return true;}
+function newSeason(s){if(s.week<s.fixtures.length||s.match)return false;const champion=s.champion!=null?s.teams[s.champion]:table(s)[0];s.history.unshift({season:s.season,champion:champion.name,leagueLeader:table(s)[0].name,position:table(s).findIndex(t=>t.id===s.team)+1});s.season++;s.week=0;prepareCareer(s);for(const n of s.negotiations)if(['club','counter','contract','player'].includes(n.status))n.status='expired';s.scouting=[];for(const l of s.transferListings)if(['listed','offer'].includes(l.status))l.status='expired';for(const t of s.teams){t.w=t.d=t.l=t.pf=t.pa=t.points=t.tries=t.goals=t.drops=t.byePoints=0;t.cash+=180000;}for(const p of s.players){p.age++;p.appearances=p.tries=p.goals=p.metres=p.tackles=0;for(const k of ['carries','passes','offloads','missed','kicks','assists','tackleBusts'])p[k]=0;p.form=[];p.fitness=100;p.injury=0;p.contract--;if(p.age>=35&&rng(s)<.4){const q=player(s,s.nextId++,p.club,p.role,int(s,49,64),true);q.potentialAbility=clamp(p.potentialAbility??q.potentialAbility,q.ability,200);q.potential=Math.round(q.potentialAbility/2);q.consistency=p.consistency;q.bigOccasion=p.bigOccasion;q.adaptability=p.adaptability;q.professionalism=p.professionalism;q.filler=s.dataMode==='real';q.regen=true;for(const k of ['fact','real','sourceId','ageEstimated','roleEstimated'])delete p[k];Object.assign(p,q);}else{P.ensure(p,rating);p.ability=clamp(p.ability+(p.age<25?Math.round(p.professionalism/6):p.age>31?-3:0),20,p.potentialAbility);for(const k of attrs)if(rng(s)<.22)p[k]=clamp(p[k]+(p.age<25&&rating(p)<p.potential?1:p.age>31?-1:0),2,20);if(p.contract<=0){if(p.club===s.team&&roster(s,s.team).length>22){p.club=-1;p.contract=1;s.news.unshift({week:0,text:p.name+' has left at the end of his contract.'});}else p.contract=2;}}}assignSeasonSchedule(s);s.lineup=autoLineup(s,s.team);s.lastMatch=null;s.news.unshift({week:0,text:'A fresh season begins. Last champion: '+champion.name+'.'});return true;}
+const api={roles,bench,attrs,clubDefs,rating,fit,roleScore,roster,newGame,autoLineup,validLineup,table,startMatch,step,run,interchange,advance,sign,sell,renew,newSeason,record,getP,teamId,ensurePlayer:p=>P.ensure(p,rating),profiles:P.weights,prepareCareer,shortlist,scout,approach,counterBid,contractOffer,withdraw,listSale,acceptSale,processManagement,simRound,offerRenewal,releasePlayer,league2027Schedule};if(typeof module!=='undefined')module.exports=api;root.Rugby=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
 

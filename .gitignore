@@ -2,3 +2,8 @@ qa-local.js
 *-preview.png
 *.zip
 *.log
+
+*.tmp
+qa-*-local.js
+docs/
+

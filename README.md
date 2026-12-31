@@ -1,22 +1,32 @@
-# Tryline Manager — prototype 0.1.0
+# Tryline Manager — prototype 0.2.0
 
-Independent, CM97/98-inspired rugby league career game. Open index.html (local), or serve the root with any static server / GitHub Pages. No dependencies or API keys.
+An independent rugby league career game inspired by the speed and management depth of late-1990s Championship Manager. All simulation runs locally. No server, ads, external assets, or accounts.
 
-## Implemented
-- 12 fictional clubs, 312 club players and 28 free agents generated reproducibly.
-- Full 22-round double round-robin, standings and career seasons; development, retirement, contracts, basic finances and AI recruitment.
-- 13 starters + 4 interchange players, role-specific attributes (1–20), fit, fatigue, morale, player selection, training, transfers, player cards and season stats.
-- Shared seeded tackle-by-tackle match engine. Instant, commentary, and schematic 2D playback. Tactics and interchanges during match. Match statistics and persistent save.
-- Local storage, import/export, installable offline PWA. No ad or server requests during gameplay.
+## Play
+- Choose a real 2027 club or the fictional test league.
+- **Calculate round** resolves every match in the round using one engine. **Watch / manage our match** offers commentary or a simple optional 2D view. Background games have no rendering.
+- Team selection, captain, kicker, tactics, substitutions, training, transfer bids, personal terms, delayed responses, shortlist, scout reports, sale offers, renewal/release, wages, board and season history.
+- Real edition follows the 2027 Super League structure: 15 clubs, 29 regular rounds, 202 fixtures, Magic Weekend, bye points (London receives its extra Magic bye), 7-team playoffs and Grand Final. Normal fixtures are a generated equivalent slate, **not the exact published calendar**; 13 home and 13 away per club plus Magic. Future seasons reuse this format until rules are updated.
+- Golden Point, additional extra-time interchanges, 2027 two-point long drop goals, six-again restarts, cards and injuries are modelled; not every competition rule is covered.
+- Installable offline PWA, hashed asset reuse and version prompt, local save/export/import. Match rendering pauses when not visible.
 
-## Limits / next steps
-Fictional roster and economy; no licensed real clubs, player records or original CM assets/code. No cups/playoffs/other leagues just yet. Rules model is simplified; no exact 2027 Super League competition rule claim. Pitch display is a schematic of the event state, not a full physics simulation. Rebalance using permitted real data and Andy's playtests. Add staff, scouting uncertainty, youth academy, playoffs/cups, more leagues and detailed disciplinary rules after first feedback.
+## Simulation
+Independent implementation informed by public CM97/98 match-engine research and the original English manual. Hidden current/potential ability, morale, consistency, occasion, team cohesion, captaincy and positional fit feed 24 original rugby action profiles; live fatigue and territorial/possession context resolve player-on-player contests. Tactics change participants, actions, risks and outcomes. Potential affects development, not current match performance. Signed players settle over games; retired players produce fictional youth successors. No original CM game code, binary, graphics or soundtrack included.
 
-## Research
-- CM97/98 third-party reverse-engineering notes: https://johnnorthknowstoomuch.wordpress.com/2026/10/02/cm-97-98-faq-what-matters-more-attributes-or-current-ability/
-- Recruitment: https://johnnorthknowstoomuch.wordpress.com/2026/09/18/cm-97-98-faq-transfer-ai-the-clever-bit-and-recruitment-logic/
-- Rugby expected possession value paper: https://pubmed.ncbi.nlm.nih.gov/26190116/
-- Rugby League Project and nrlR are candidate factual data sources; redistribution permission needs checking independently. Original engine code and extracted game content are not included.
+## Data and attribution
+Real roster pack: 15 clubs, 474 listed players, 341 sourced dates of birth, 352 sourced club-career records and the full 2026 team standings. Wigan's 2027 list was not yet published in the source; its squad is an explicitly dated provisional 2026 fallback. Factual history may be incomplete or stale. The starting attributes and wages are simulated; team strength and limited player history inform estimates, not official player ratings. Generated players are labelled. [Data licence and source revisions](data/DATA-LICENSE.md): CC BY-SA 4.0 adaptation of Wikipedia contributors, CC0 Wikidata additions. The code is separate from the data licence. No club logos included.
 
-Run `node test.js` for deterministic match and season checks. Run `python -m http.server 8765` and visit http://localhost:8765/ for local browser testing.
+## Public research references
+- [2027 RFL Operational Rules](https://www.rugby-league.com/uploads/docs/Operational%20Rules%20T1-3%202027.pdf) (A1:11, B2:6, B2:7, B2:10)
+- [2027 laws changes](https://www.rugby-league.com/article/65354/rfl-board-approves-law-changes-for-2027-season-)
+- [2027 Magic Weekend fixtures](https://www.superleague.co.uk/article/6784/2027-magic-wknd-title-sponsor-and-fixtures-confirmed-)
+- [CM97/98 match-engine research](https://johnnorthknowstoomuch.wordpress.com/2026/10/02/cm-97-98-faq-what-matters-more-attributes-or-current-ability/)
+- [CM97/98 transfer AI research](https://johnnorthknowstoomuch.wordpress.com/2026/09/18/cm-97-98-faq-transfer-ai-the-clever-bit-and-recruitment-logic/)
+- [Expected value of possession in rugby league](https://pubmed.ncbi.nlm.nih.gov/26190116/) and [Super League 2019 possession model](https://pubmed.ncbi.nlm.nih.gov/34767602/)
+
+## Tests
+`node test.js` · `node test-v2.js` · `node data/test-roster.cjs`. Browser tests verified both modes, transfer and scout flows, mobile viewports and offline play. Start locally using `python -m http.server 8765`. The root can be served with GitHub Pages. Regenerate the offline asset hashes after any change: `node build-sw.js`.
+
+## Known gaps
+Not licensed by any club or competition. Exact fixture calendar, Challenge Cup, Championship/NRL, promotion, manager job changes, staff and fully researched individual season-by-season stats are future work. Simple 2D schematic is optional and not a physics simulation. The engine is an independent rugby adaptation, not a verbatim CM executable port.
 
