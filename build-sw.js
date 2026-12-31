@@ -1,0 +1,5 @@
+const fs=require('fs'),crypto=require('crypto');
+const paths=['index.html','engine.js','app.js','style.css','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','version.json'];
+const files=Object.fromEntries(paths.map(p=>[p,crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex').slice(0,16)]));
+fs.writeFileSync('sw.js', 'const FILES='+JSON.stringify(files)+';\n'+fs.readFileSync('sw.template.js','utf8'));
+
