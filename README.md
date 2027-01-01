@@ -1,9 +1,9 @@
-# Tryline Manager – 0.3.0
+# Tryline Manager - 0.3.1
 
 An independent rugby league career game inspired by late-1990s football management games. Runs entirely in your browser, including offline. No accounts, ads or server-side simulation.
 
 ## Play
-- Manage a 2027 Super League club or a fictional test club. Done advances the date to news or the next fixture; it does not skip your match. Confirm 17 players, then calculate the match instantly, watch commentary, or use the optional schematic 2D view.
+- Manage a 2027 Super League club or a fictional test club. Continue from the club advances to dated news or results and stops on matchday. Select Match, confirm 17 players, then calculate instantly or watch commentary/optional 2D. Results lead to the league table or Cup status, then back to the club without advancing time. Other matches are calculated on their scheduled dates.
 - Team selection, captain and kicker, tactics, substitutions, training, injuries, bans, match reports, league tables, player records, stadium gates, wages, finances and board confidence. Resign, take a holiday, apply for another job or retire.
 - Transfer searches, five scouts, staff hiring and release, scouting reports, asking prices, club bids and counter-offers, part exchanges, personal terms, renewals, performance bonuses, conditional release clauses, configurable loans and recalls, completed transfer history.
 - Published 2027 Super League calendar: 15 clubs, 202 regular fixtures, actual Magic Weekend and byes, seven-team playoffs and Grand Final.

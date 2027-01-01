@@ -413,33 +413,34 @@ function continueCalendar(s){
   const next=calendarDate(s,c.day);
   const monthChanged=prev.slice(0,7)!==next.slice(0,7);processPlayerDay(s);processLoans(s);finishBackgroundFriendlies(s);processManagement(s,true,monthChanged);processCoaches(s,monthChanged);
   if(c.day%7===3)aiRecruit(s);
-  stampNews(s,old);if(processCupDay(s))return 'cup-results';if(dated(s)&&processDatedLeagueDay(s))return 'round-results';
-  if(s.news.some(n=>!old.has(n))){c.phase='news';return 'news';}
+  stampNews(s,old);if(s.news.some(n=>!old.has(n))){c.phase='news';return 'news';}if(onMatchday(s))return 'matchday';if(processCupDay(s))return 'cup-results';if(dated(s)&&processDatedLeagueDay(s))return 'round-results';
  }
  return 'matchday';
 }
 function playCalendarBye(s){if(s.manager?.retired||!onMatchday(s)||friendlyOnDay(s)||ownCupFixture(s)||s.match||isEmployed(s)&&s.fixtures[s.week]?.some(f=>f.h===s.team||f.a===s.team))return false;return simRound(s);}
-function finishRound(s,round){for(const p of s.players){const rest=isEmployed(s)&&p.club===s.team&&s.training==='recovery'?32:25;if(!s.calendar)p.fitness=clamp(p.fitness+rest,0,100);if(!s.calendar&&p.injury>0)p.injury--;if(!s.calendar&&(p.suspension??0)>0&&round.some(f=>f.h===p.club||f.a===p.club))p.suspension--;if(isEmployed(s)&&p.club===s.team&&s.training==='skills'&&p.age<27&&rng(s)<clamp(.12+(M.skill(s,p.club,'coach')-12)*.012,.05,.25)&&rating(p)<p.potential){const k=pick(s,attrs);p[k]=clamp(p[k]+1,1,20);p.ability=clamp(p.ability+1,20,p.potentialAbility);}}F.settleRound(s,dated(s)&&s.calendar?round.filter(f=>f.result):round,roster);if(s.format==='sl2027'&&s.week<s.regularRounds){const played=new Set(round.flatMap(x=>[x.h,x.a]));for(const t of s.teams)if(!t.cupOnly&&!played.has(t.id)){const pts=s.week===s.magicRound?1:2;t.points+=pts;t.byePoints=(t.byePoints??0)+pts;}}s.week++;processLoans(s);appendPlayoffs(s);if(!s.calendar&&s.week%3===0)aiRecruit(s);processManagement(s);if(!s.calendar)s.lineup=repairLineup(s);if(s.calendar){s.calendar.phase="results";s.calendar.lastResultKind="league";s.calendar.lastRoundIndex=s.week-1;stampNews(s);}else s.news=s.news.slice(0,30);return true;}
+function finishRound(s,round){for(const p of s.players){const rest=isEmployed(s)&&p.club===s.team&&s.training==='recovery'?32:25;if(!s.calendar)p.fitness=clamp(p.fitness+rest,0,100);if(!s.calendar&&p.injury>0)p.injury--;if(!s.calendar&&(p.suspension??0)>0&&round.some(f=>f.h===p.club||f.a===p.club))p.suspension--;if(isEmployed(s)&&p.club===s.team&&s.training==='skills'&&p.age<27&&rng(s)<clamp(.12+(M.skill(s,p.club,'coach')-12)*.012,.05,.25)&&rating(p)<p.potential){const k=pick(s,attrs);p[k]=clamp(p[k]+1,1,20);p.ability=clamp(p.ability+1,20,p.potentialAbility);}}F.settleRound(s,dated(s)&&s.calendar?round.filter(f=>f.result):round,roster);if(s.format==='sl2027'&&s.week<s.regularRounds){const played=new Set(round.flatMap(x=>[x.h,x.a]));for(const t of s.teams)if(!t.cupOnly&&!played.has(t.id)){const pts=s.week===s.magicRound?1:2;t.points+=pts;t.byePoints=(t.byePoints??0)+pts;}}s.week++;processLoans(s);appendPlayoffs(s);if(!s.calendar&&s.week%3===0)aiRecruit(s);processManagement(s);if(!s.calendar)s.lineup=repairLineup(s);if(s.calendar){s.calendar.phase="results";s.calendar.lastResultKind="league";s.calendar.lastRoundIndex=s.week-1;if(!dated(s)){delete s.calendar.lastLeagueResults;delete s.calendar.lastLeagueResultsDay;}stampNews(s);}else s.news=s.news.slice(0,30);return true;}
 
 function ownDatedFixture(s){
  if(!dated(s)||!isEmployed(s))return null;
  let fixtures=s.fixtures.flatMap((r,i)=>r.map(f=>({f,i}))).filter(({f,i})=>!f.result&&[f.h,f.a].includes(s.team)&&fixtureDay(s,f,i)<=s.calendar.day).sort((a,b)=>fixtureDay(s,a.f,a.i)-fixtureDay(s,b.f,b.i));return fixtures[0]?.f??null;
 }
 function bookDelayed(s,f){if(f.lateSettled)return;const h=s.teams[f.h],away=s.teams[f.a],a=f.finances?.attendance??0;F.book(h,'gate',f.finances?.homeGate??0);F.book(away,'gate',f.finances?.awayGate??0);F.book(h,'merchandise',a*.65);F.book(h,'operations',-(6500+a*1.1));F.book(away,'travel',-(3500+(/Catalans|Toulouse/.test(h.name+' '+away.name)?4500:0)));for(const [i,t] of [[0,h],[1,away]])if(f.result[i]>f.result[1-i])F.book(t,'bonuses',-(2000+t.level*12));f.lateSettled=true;}
-function processDatedLeagueDay(s){
+function processDatedLeagueDay(s,ownPlayed=[]){
  if(!dated(s))return false;
- // Dates rather than array order are authoritative; delayed ties can be replayed during a later week.
- for(let i=0;i<s.fixtures.length;i++)for(const f of s.fixtures[i])if(!f.result&&fixtureDay(s,f,i)<=s.calendar.day&&(!isEmployed(s)||![f.h,f.a].includes(s.team))){record(s,f,run(s,startMatch(s,f,false)));if(i<s.week)bookDelayed(s,f);}
- if(s.week>=s.fixtures.length){if(s.week===s.regularRounds&&s.fixtures.length===s.regularRounds&&s.fixtures.every(r=>r.every(f=>f.result)))appendPlayoffs(s);return false;}
+ // Publish scores on the date they were played, not only on round completion.
+ const played=ownPlayed.slice();
+ for(let i=0;i<s.fixtures.length;i++)for(let k=0;k<s.fixtures[i].length;k++){const f=s.fixtures[i][k];if(!f.result&&fixtureDay(s,f,i)<=s.calendar.day&&(!isEmployed(s)||![f.h,f.a].includes(s.team))){record(s,f,run(s,startMatch(s,f,false)));if(i<s.week)bookDelayed(s,f);played.push([i,k]);}}
+ const publish=()=>{if(!played.length)return false;s.calendar.phase='results';s.calendar.lastResultKind='league';s.calendar.lastLeagueResults=played;s.calendar.lastLeagueResultsDay=s.calendar.day;s.calendar.lastRoundIndex=played[0][0];stampNews(s);return true;};
+ if(s.week>=s.fixtures.length){if(s.week===s.regularRounds&&s.fixtures.length===s.regularRounds&&s.fixtures.every(r=>r.every(f=>f.result)))appendPlayoffs(s);return publish();}
  const round=s.fixtures[s.week],end=roundEndDay(s);
- if(s.calendar.day>=end&&round.every(f=>f.result||fixtureDay(s,f,s.week)>end)){finishRound(s,round);return true;}return false;
+ if(s.calendar.day>=end&&round.every(f=>f.result||fixtureDay(s,f,s.week)>end)){finishRound(s,round);if(!played.length){delete s.calendar.lastLeagueResults;delete s.calendar.lastLeagueResultsDay;}else publish();return true;}return publish();
 }
 function advanceDated(s){
  if(!s.match?.finished)return false;
  const f=ownDatedFixture(s);if(!f||f.h!==s.match.h||f.a!==s.match.a)return false;
  const i=s.fixtures.findIndex(r=>r.includes(f));record(s,f,s.match);if(i<s.week)bookDelayed(s,f);s.lastMatch=s.match;managerResult(s,f,s.match);selectionReview(s,f,s.match);s.match=null;
  s.calendar.phase='results';s.calendar.lastResultKind='league';s.calendar.lastRoundIndex=i;stampNews(s);
- processDatedLeagueDay(s);return true;
+ processDatedLeagueDay(s,[[i,s.fixtures[i].indexOf(f)]]);return true;
 }
 function advance(s){if(s.match?.stage==='cup')return finishCup(s);if(s.match?.stage==='friendly')return finishFriendly(s);if(s.calendar&&dated(s))return advanceDated(s);const round=s.fixtures[s.week];if(!round)return false;const f=isEmployed(s)?round.find(x=>x.h===s.team||x.a===s.team):null;if(f){if(!s.match?.finished)return false;record(s,f,s.match);s.lastMatch=s.match;managerResult(s,f,s.match);if(s.calendar)selectionReview(s,f,s.match);s.match=null;}else if(s.match)return false;for(const z of round){if(!z.result)record(s,z,run(s,startMatch(s,z,false)));}return finishRound(s,round);}
 function simRound(s){if(s.manager?.retired)return false;const round=s.fixtures[s.week];if(!round)return false;const f=s.calendar&&dated(s)?ownDatedFixture(s):isEmployed(s)?round.find(x=>x.h===s.team||x.a===s.team):null;if(f){if(!s.match)s.match=startMatch(s,f);run(s,s.match);}else if(s.calendar&&dated(s))return processDatedLeagueDay(s);return advance(s);}
