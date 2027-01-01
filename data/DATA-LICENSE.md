@@ -28,3 +28,8 @@ The initial generated facts are built using the Python standard library and Wiki
 
 Integration: include `data/roster-pack.js` before the game engine or use `require('./data/roster-pack.js')`. Variable `TrylineRosterPack` is a factual data source; retain the separate licence file with any distribution. Load it from offline cache with the game. Generate synthetic/career ratings, wages, play traits or missing data separately, label them as simulation, and mark any fictional filler player explicitly.
 
+
+### 2027 competition schedules
+- Public factual fixture data: Super League match centre (https://www.superleague.co.uk/match-centre); RFL competition announcement (https://www.rugby-league.com/article/6787/).
+- Challenge Cup: RFL published format (https://www.rugby-league.com/article/65357/challenge-cup-returns-with-new-identity-and-format-for-2027-), first draw (https://www.rugby-league.com/article/65366/lime-challenge-cup-first-round-draw), Championship fixture announcement (https://www.rugby-league.com/article/65361/2027-championship-fixtures-confirmed). Championship 2026 results: https://leagueunlimited.com/news/44627-results-2026-betfred-championship-round-26/ .
+- Only factual fixture/club/date/score data is used; no original site layouts, logos or protected artwork. Later draws, team ratings, lower-tier players, future fixtures and financial outcomes are independently simulated, not real-life player statistics.

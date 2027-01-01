@@ -36,6 +36,7 @@ function fixtureEconomics(s,f,m,rng,roster){
 function settleRound(s,round,roster){
  ensure(s,roster);
  for(const t of s.teams){
+  if(t.cupOnly)continue;
   if(t.finance.lastWeek?.season===s.season&&t.finance.lastWeek?.round===s.week+1)continue;
   let f=round.find(x=>x.h===t.id||x.a===t.id),before=t.cash;
   const weeks={season:s.season,round:s.week+1,gate:0,commercial:0,merchandise:0,wages:0,operations:0,travel:0,bonuses:0};

@@ -1,0 +1,217 @@
+{
+  "season": 2027,
+  "source": "https://www.rugby-league.com/article/65357/challenge-cup-returns-with-new-identity-and-format-for-2027-",
+  "drawSource": "https://www.rugby-league.com/article/65366/lime-challenge-cup-first-round-draw",
+  "championshipSource": "https://www.rugby-league.com/article/65361/2027-championship-fixtures-confirmed",
+  "rankSource": "https://leagueunlimited.com/news/44627-results-2026-betfred-championship-round-26/",
+  "firstDraw": [
+    [
+      "Royal Navy",
+      "West Hull"
+    ],
+    [
+      "Orrell St James",
+      "Hensingham"
+    ],
+    [
+      "Dewsbury Celtic",
+      "Skirlaugh"
+    ],
+    [
+      "Wigan St Judes",
+      "Rochdale Mayfield"
+    ],
+    [
+      "Pilkington Recs",
+      "Mirfield Spartans"
+    ],
+    [
+      "Keighley Albion",
+      "Dewsbury Moor"
+    ],
+    [
+      "Lock Lane",
+      "Oulton Raiders"
+    ],
+    [
+      "Shaw Cross Sharks",
+      "Featherstone Lions"
+    ],
+    [
+      "Thatto Heath Crusaders",
+      "RAF"
+    ],
+    [
+      "Edinburgh Eagles",
+      "Ince Rose Bridge"
+    ],
+    [
+      "East Leeds",
+      "Hunslet ARLFC"
+    ],
+    [
+      "Leigh Miners Rangers",
+      "Stanningley"
+    ],
+    [
+      "Army",
+      "Hammersmith Hills Hoists"
+    ],
+    [
+      "Wests Warriors",
+      "Waterhead Warriors"
+    ]
+  ],
+  "championshipR2": [
+    {
+      "name": "Salford RLFC",
+      "rank2026": 12,
+      "pf": 544,
+      "pa": 796
+    },
+    {
+      "name": "Hunslet RLFC",
+      "rank2026": 13,
+      "pf": 496,
+      "pa": 776
+    },
+    {
+      "name": "Goole Vikings",
+      "rank2026": 14,
+      "pf": 532,
+      "pa": 867
+    },
+    {
+      "name": "Rochdale Hornets",
+      "rank2026": 15,
+      "pf": 403,
+      "pa": 754
+    },
+    {
+      "name": "Keighley Cougars",
+      "rank2026": 16,
+      "pf": 594,
+      "pa": 678
+    },
+    {
+      "name": "Swinton Lions",
+      "rank2026": 17,
+      "pf": 488,
+      "pa": 794
+    },
+    {
+      "name": "Workington Town",
+      "rank2026": 18,
+      "pf": 472,
+      "pa": 735
+    },
+    {
+      "name": "Halifax Panthers",
+      "rank2026": 19,
+      "pf": 558,
+      "pa": 668
+    },
+    {
+      "name": "North Wales Crusaders",
+      "rank2026": 20,
+      "pf": 282,
+      "pa": 1734
+    },
+    {
+      "name": "Featherstone Rovers",
+      "rank2026": null,
+      "pf": null,
+      "pa": null
+    }
+  ],
+  "championshipR3": [
+    {
+      "name": "Newcastle Thunder",
+      "rank2026": 2,
+      "pf": 1093,
+      "pa": 302
+    },
+    {
+      "name": "Oldham RLFC",
+      "rank2026": 3,
+      "pf": 787,
+      "pa": 403
+    },
+    {
+      "name": "Doncaster RLFC",
+      "rank2026": 4,
+      "pf": 915,
+      "pa": 379
+    },
+    {
+      "name": "Widnes Vikings",
+      "rank2026": 5,
+      "pf": 757,
+      "pa": 356
+    },
+    {
+      "name": "Barrow Raiders",
+      "rank2026": 6,
+      "pf": 649,
+      "pa": 447
+    },
+    {
+      "name": "Sheffield Eagles",
+      "rank2026": 7,
+      "pf": 637,
+      "pa": 545
+    },
+    {
+      "name": "Birmingham Hurricanes",
+      "rank2026": 8,
+      "pf": 652,
+      "pa": 650
+    },
+    {
+      "name": "Whitehaven RLFC",
+      "rank2026": 9,
+      "pf": 519,
+      "pa": 661
+    },
+    {
+      "name": "Batley Bulldogs",
+      "rank2026": 10,
+      "pf": 655,
+      "pa": 573
+    },
+    {
+      "name": "Dewsbury Rams",
+      "rank2026": 11,
+      "pf": 522,
+      "pa": 652
+    }
+  ],
+  "slR4": [
+    "Hull FC",
+    "Huddersfield Giants",
+    "Castleford Tigers",
+    "Bradford Bulls",
+    "London Broncos"
+  ],
+  "slR5": [
+    "Leeds Rhinos",
+    "Hull KR",
+    "Leigh Leopards",
+    "St Helens",
+    "Wakefield Trinity",
+    "Warrington Wolves",
+    "Wigan Warriors",
+    "York Knights"
+  ],
+  "roundDates": [
+    "2027-01-16",
+    "2027-01-30",
+    "2027-02-13",
+    "2027-03-06",
+    "2027-03-20",
+    "2027-04-10",
+    "2027-05-08",
+    "2027-06-05"
+  ],
+  "note": "Official published entrant groups, first-round draw, and round weekends. Individual dates after first draw and later draws are simulated; date conflicts produce explicitly labelled rearranged league fixtures. Subsequent club roster skills and finances are modelled. French Super League clubs do not enter in 2027."
+}
