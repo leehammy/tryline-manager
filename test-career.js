@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),E=require('./engine.js');
+const s=E.newGame(0,555);E.ensureCalendar(s);const orig=s.lineup.slice(),team=s.team;assert(E.setHoliday(s,true));assert(s.manager.holiday);
+let done=false;for(let n=0;n<50&&!done;n++){let r=E.continueHoliday(s);if(r==='news')s.news.forEach(x=>x.read=true);if(r==='holiday-results')done=true;}
+assert(done);assert.equal(s.week,1);assert(s.fixtures[0].every(f=>f.result));assert.deepEqual(s.lineup,orig);assert(E.setHoliday(s,false));assert(!s.manager.holiday);
+const g=E.newGame(0,321);E.ensureCalendar(g);g.manager.reputation=95;const origClub=g.team,fixtures=JSON.stringify(g.fixtures),p=g.players.find(x=>x.club<0);assert(E.endEmployment(g,'resigned'));assert(!E.isEmployed(g));assert.equal(g.calendar.day,0);assert(g.manager.clubs[0].toDate);assert.equal(g.teams[origClub].coach,null);assert.notEqual(E.approach(g,p.id,0),true);
+const job=E.jobOffers(g).find(x=>x.interest>=25);assert(job);assert(E.changeJob(g,job.id));assert(E.isEmployed(g));assert.equal(g.team,job.id);assert.equal(JSON.stringify(g.fixtures),fixtures);assert(g.lineup.every(x=>x==null));
+const u=E.newGame(0,123);E.ensureCalendar(u);assert(E.endEmployment(u,'resigned'));for(let i=0;i<80&&!E.onMatchday(u);i++){let r=E.continueCalendar(u);if(r==='news')u.news.forEach(x=>x.read=true);}assert(E.onMatchday(u));assert(E.playCalendarBye(u));assert.equal(u.week,1);assert.equal(u.manager.matches,0);assert(u.fixtures[0].every(f=>f.result));assert(!E.isEmployed(u));
+const d=E.newGame(0,22);E.ensureCalendar(d);d.week=4;d.calendar.day=E.roundDay(3)+2;d.board.confidence=5;d.board.expectation=1;for(let t of d.teams)if(t.id!==d.team)t.points=20;E.processManagement(d,true,true);assert(!E.isEmployed(d));assert.equal(d.manager.leftReason,'dismissed');assert(d.news.some(n=>n.text.includes('dismissed')));
+assert(E.retireManager(g));assert(g.manager.retired);assert.equal(E.continueCalendar(g),'retired');assert.equal(E.changeJob(g,origClub),'Club not interested yet.');
+console.log('PASS: explicit holiday AI round and return; resign, job acceptance, unemployed round, board dismissal, retirement.');

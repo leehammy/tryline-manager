@@ -1,0 +1,2302 @@
+{
+  "season": 2027,
+  "origin": "2027-01-07",
+  "magicRound": 11,
+  "source": "https://www.superleague.co.uk/match-centre",
+  "announcement": "https://www.superleague.co.uk/article/6787/",
+  "rounds": [
+    [
+      {
+        "matchId": 275705,
+        "home": "Wakefield Trinity",
+        "away": "Leeds Rhinos",
+        "date": "2027-01-28",
+        "day": 21,
+        "kickoff": "20:00",
+        "venue": "The Diy Kitchens Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275707,
+        "home": "London Broncos",
+        "away": "Wigan Warriors",
+        "date": "2027-01-29",
+        "day": 22,
+        "kickoff": "20:00",
+        "venue": "Cherry Red Records Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275706,
+        "home": "Catalans Dragons",
+        "away": "Castleford Tigers",
+        "date": "2027-01-29",
+        "day": 22,
+        "kickoff": "18:30",
+        "venue": "Stade Gilbert Brutus",
+        "neutral": false,
+        "kickoffUK": "17:30"
+      },
+      {
+        "matchId": 275710,
+        "home": "Warrington Wolves",
+        "away": "Hull KR",
+        "date": "2027-01-30",
+        "day": 23,
+        "kickoff": "20:00",
+        "venue": "Halliwell Jones Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275709,
+        "home": "Leigh Leopards",
+        "away": "Toulouse Olympique",
+        "date": "2027-01-30",
+        "day": 23,
+        "kickoff": "17:30",
+        "venue": "Leigh Sports Village Stadium",
+        "neutral": false,
+        "kickoffUK": "17:30"
+      },
+      {
+        "matchId": 275708,
+        "home": "Bradford Bulls",
+        "away": "Hull FC",
+        "date": "2027-01-30",
+        "day": 23,
+        "kickoff": "15:00",
+        "venue": "Bartercard Odsal Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      },
+      {
+        "matchId": 275711,
+        "home": "York Knights",
+        "away": "St Helens",
+        "date": "2027-01-31",
+        "day": 24,
+        "kickoff": "15:00",
+        "venue": "LNER Community Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275713,
+        "home": "Hull KR",
+        "away": "Leigh Leopards",
+        "date": "2027-02-04",
+        "day": 28,
+        "kickoff": "20:00",
+        "venue": "Sewell Group Craven Park",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275716,
+        "home": "St Helens",
+        "away": "Wakefield Trinity",
+        "date": "2027-02-05",
+        "day": 29,
+        "kickoff": "20:00",
+        "venue": "The BrewDog Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275715,
+        "home": "Hull FC",
+        "away": "London Broncos",
+        "date": "2027-02-05",
+        "day": 29,
+        "kickoff": "19:30",
+        "venue": "MKM Stadium",
+        "neutral": false,
+        "kickoffUK": "19:30"
+      },
+      {
+        "matchId": 275719,
+        "home": "Leeds Rhinos",
+        "away": "Huddersfield Giants",
+        "date": "2027-02-06",
+        "day": 30,
+        "kickoff": "20:00",
+        "venue": "AMT Headingley Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275717,
+        "home": "Castleford Tigers",
+        "away": "Warrington Wolves",
+        "date": "2027-02-06",
+        "day": 30,
+        "kickoff": "17:30",
+        "venue": "The OneBore Stadium",
+        "neutral": false,
+        "kickoffUK": "17:30"
+      },
+      {
+        "matchId": 275718,
+        "home": "Toulouse Olympique",
+        "away": "York Knights",
+        "date": "2027-02-06",
+        "day": 30,
+        "kickoff": "15:00",
+        "venue": "Stade Ernest Wallon",
+        "neutral": false,
+        "kickoffUK": "14:00"
+      },
+      {
+        "matchId": 275720,
+        "home": "Wigan Warriors",
+        "away": "Bradford Bulls",
+        "date": "2027-02-07",
+        "day": 31,
+        "kickoff": "15:00",
+        "venue": "The Brick Community Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275721,
+        "home": "Leeds Rhinos",
+        "away": "Hull FC",
+        "date": "2027-02-11",
+        "day": 35,
+        "kickoff": "20:00",
+        "venue": "AMT Headingley",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275723,
+        "home": "Wigan Warriors",
+        "away": "Hull KR",
+        "date": "2027-02-12",
+        "day": 36,
+        "kickoff": "20:00",
+        "venue": "The Brick Community Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275722,
+        "home": "Castleford Tigers",
+        "away": "Toulouse Olympique",
+        "date": "2027-02-12",
+        "day": 36,
+        "kickoff": "19:30",
+        "venue": "The OneBore Stadium",
+        "neutral": false,
+        "kickoffUK": "19:30"
+      },
+      {
+        "matchId": 275726,
+        "home": "Catalans Dragons",
+        "away": "St Helens",
+        "date": "2027-02-13",
+        "day": 37,
+        "kickoff": "20:00",
+        "venue": "Stade Gilbert Brutus",
+        "neutral": false,
+        "kickoffUK": "19:00"
+      },
+      {
+        "matchId": 275725,
+        "home": "Wakefield Trinity",
+        "away": "York Knights",
+        "date": "2027-02-13",
+        "day": 37,
+        "kickoff": "17:30",
+        "venue": "The Diy Kitchens Stadium",
+        "neutral": false,
+        "kickoffUK": "17:30"
+      },
+      {
+        "matchId": 275724,
+        "home": "Leigh Leopards",
+        "away": "London Broncos",
+        "date": "2027-02-13",
+        "day": 37,
+        "kickoff": "15:00",
+        "venue": "Leigh Sports Village Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      },
+      {
+        "matchId": 275727,
+        "home": "Huddersfield Giants",
+        "away": "Bradford Bulls",
+        "date": "2027-02-14",
+        "day": 38,
+        "kickoff": "15:00",
+        "venue": "Autex Acoustics Arena",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275729,
+        "home": "Leigh Leopards",
+        "away": "Wigan Warriors",
+        "date": "2027-02-18",
+        "day": 42,
+        "kickoff": "20:00",
+        "venue": "Leigh Sports Village Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275730,
+        "home": "Toulouse Olympique",
+        "away": "Leeds Rhinos",
+        "date": "2027-02-19",
+        "day": 43,
+        "kickoff": "18:00",
+        "venue": "Stade Ernest Wallon",
+        "neutral": false,
+        "kickoffUK": "17:00"
+      },
+      {
+        "matchId": 275734,
+        "home": "Warrington Wolves",
+        "away": "Catalans Dragons",
+        "date": "2027-02-20",
+        "day": 44,
+        "kickoff": "20:00",
+        "venue": "Halliwell Jones Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275733,
+        "home": "Hull KR",
+        "away": "Huddersfield Giants",
+        "date": "2027-02-20",
+        "day": 44,
+        "kickoff": "20:00",
+        "venue": "Sewell Group Craven Park",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275735,
+        "home": "Hull FC",
+        "away": "Castleford Tigers",
+        "date": "2027-02-20",
+        "day": 44,
+        "kickoff": "15:00",
+        "venue": "MKM Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      },
+      {
+        "matchId": 275731,
+        "home": "London Broncos",
+        "away": "St Helens",
+        "date": "2027-02-20",
+        "day": 44,
+        "kickoff": "12:30",
+        "venue": "Cherry Red Records Stadium",
+        "neutral": false,
+        "kickoffUK": "12:30"
+      },
+      {
+        "matchId": 275732,
+        "home": "Bradford Bulls",
+        "away": "York Knights",
+        "date": "2027-02-21",
+        "day": 45,
+        "kickoff": "15:00",
+        "venue": "Bartercard Odsal Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275737,
+        "home": "Wakefield Trinity",
+        "away": "Hull KR",
+        "date": "2027-02-25",
+        "day": 49,
+        "kickoff": "20:00",
+        "venue": "The Diy Kitchens Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275739,
+        "home": "Leeds Rhinos",
+        "away": "Warrington Wolves",
+        "date": "2027-02-26",
+        "day": 50,
+        "kickoff": "20:00",
+        "venue": "AMT Headingley Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275738,
+        "home": "York Knights",
+        "away": "London Broncos",
+        "date": "2027-02-26",
+        "day": 50,
+        "kickoff": "19:30",
+        "venue": "LNER Community Stadium",
+        "neutral": false,
+        "kickoffUK": "19:30"
+      },
+      {
+        "matchId": 275742,
+        "home": "Wigan Warriors",
+        "away": "Hull FC",
+        "date": "2027-02-27",
+        "day": 51,
+        "kickoff": "20:00",
+        "venue": "The Brick Community Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275741,
+        "home": "Catalans Dragons",
+        "away": "Huddersfield Giants",
+        "date": "2027-02-27",
+        "day": 51,
+        "kickoff": "17:30",
+        "venue": "Stade Gilbert Brutus",
+        "neutral": false,
+        "kickoffUK": "16:30"
+      },
+      {
+        "matchId": 275740,
+        "home": "Bradford Bulls",
+        "away": "Leigh Leopards",
+        "date": "2027-02-27",
+        "day": 51,
+        "kickoff": "12:00",
+        "venue": "Allegiant Stadium",
+        "neutral": false,
+        "kickoffUK": "12:00"
+      },
+      {
+        "matchId": 275743,
+        "home": "St Helens",
+        "away": "Castleford Tigers",
+        "date": "2027-02-28",
+        "day": 52,
+        "kickoff": "15:00",
+        "venue": "The BrewDog Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275747,
+        "home": "Wigan Warriors",
+        "away": "Wakefield Trinity",
+        "date": "2027-03-04",
+        "day": 56,
+        "kickoff": "20:00",
+        "venue": "The Brick Community Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275748,
+        "home": "Leeds Rhinos",
+        "away": "St Helens",
+        "date": "2027-03-05",
+        "day": 57,
+        "kickoff": "20:00",
+        "venue": "AMT Headingley Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275749,
+        "home": "Hull KR",
+        "away": "Warrington Wolves",
+        "date": "2027-03-06",
+        "day": 58,
+        "kickoff": "20:00",
+        "venue": "Sewell Group Craven Park",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275746,
+        "home": "London Broncos",
+        "away": "Catalans Dragons",
+        "date": "2027-03-06",
+        "day": 58,
+        "kickoff": "00:00",
+        "venue": "Cherry Red Records Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275745,
+        "home": "Huddersfield Giants",
+        "away": "Toulouse Olympique",
+        "date": "2027-03-06",
+        "day": 58,
+        "kickoff": "00:00",
+        "venue": "Autex Acoustics Arena",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275750,
+        "home": "Leigh Leopards",
+        "away": "York Knights",
+        "date": "2027-03-07",
+        "day": 59,
+        "kickoff": "15:00",
+        "venue": "Leigh Sports Village Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275753,
+        "home": "Huddersfield Giants",
+        "away": "Hull FC",
+        "date": "2027-03-11",
+        "day": 63,
+        "kickoff": "20:00",
+        "venue": "The Accu Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275755,
+        "home": "Warrington Wolves",
+        "away": "Toulouse Olympique",
+        "date": "2027-03-12",
+        "day": 64,
+        "kickoff": "20:00",
+        "venue": "Halliwell Jones Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275754,
+        "home": "Catalans Dragons",
+        "away": "Wakefield Trinity",
+        "date": "2027-03-12",
+        "day": 64,
+        "kickoff": "18:00",
+        "venue": "Stade Gilbert Brutus",
+        "neutral": false,
+        "kickoffUK": "17:00"
+      },
+      {
+        "matchId": 275759,
+        "home": "Castleford Tigers",
+        "away": "Wigan Warriors",
+        "date": "2027-03-13",
+        "day": 65,
+        "kickoff": "20:00",
+        "venue": "The OneBore Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275757,
+        "home": "London Broncos",
+        "away": "Leeds Rhinos",
+        "date": "2027-03-13",
+        "day": 65,
+        "kickoff": "17:30",
+        "venue": "Cherry Red Records Stadium",
+        "neutral": false,
+        "kickoffUK": "17:30"
+      },
+      {
+        "matchId": 275756,
+        "home": "St Helens",
+        "away": "Bradford Bulls",
+        "date": "2027-03-13",
+        "day": 65,
+        "kickoff": "15:00",
+        "venue": "The BrewDog Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      },
+      {
+        "matchId": 275758,
+        "home": "York Knights",
+        "away": "Hull KR",
+        "date": "2027-03-14",
+        "day": 66,
+        "kickoff": "15:00",
+        "venue": "LNER Community Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275761,
+        "home": "Leigh Leopards",
+        "away": "Warrington Wolves",
+        "date": "2027-03-25",
+        "day": 77,
+        "kickoff": "20:00",
+        "venue": "Leigh Sports Village Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275764,
+        "home": "Leeds Rhinos",
+        "away": "Bradford Bulls",
+        "date": "2027-03-26",
+        "day": 78,
+        "kickoff": "20:00",
+        "venue": "AMT Headingley Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275763,
+        "home": "Wigan Warriors",
+        "away": "St Helens",
+        "date": "2027-03-26",
+        "day": 78,
+        "kickoff": "15:00",
+        "venue": "The Brick Community Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      },
+      {
+        "matchId": 275762,
+        "home": "Hull FC",
+        "away": "Hull KR",
+        "date": "2027-03-26",
+        "day": 78,
+        "kickoff": "12:30",
+        "venue": "MKM Stadium",
+        "neutral": false,
+        "kickoffUK": "12:30"
+      },
+      {
+        "matchId": 275765,
+        "home": "Wakefield Trinity",
+        "away": "Castleford Tigers",
+        "date": "2027-03-27",
+        "day": 79,
+        "kickoff": "20:00",
+        "venue": "The Diy Kitchens Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275766,
+        "home": "Toulouse Olympique",
+        "away": "Catalans Dragons",
+        "date": "2027-03-27",
+        "day": 79,
+        "kickoff": "17:30",
+        "venue": "Stade Ernest Wallon",
+        "neutral": false,
+        "kickoffUK": "16:30"
+      },
+      {
+        "matchId": 275767,
+        "home": "York Knights",
+        "away": "Huddersfield Giants",
+        "date": "2027-03-28",
+        "day": 80,
+        "kickoff": "15:00",
+        "venue": "LNER Community Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275769,
+        "home": "Bradford Bulls",
+        "away": "Castleford Tigers",
+        "date": "2027-04-01",
+        "day": 84,
+        "kickoff": "20:00",
+        "venue": "Bartercard Odsal Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275771,
+        "home": "Leeds Rhinos",
+        "away": "Leigh Leopards",
+        "date": "2027-04-02",
+        "day": 85,
+        "kickoff": "20:00",
+        "venue": "AMT Headingley Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275770,
+        "home": "Hull KR",
+        "away": "Toulouse Olympique",
+        "date": "2027-04-02",
+        "day": 85,
+        "kickoff": "19:30",
+        "venue": "Sewell Group Craven Park",
+        "neutral": false,
+        "kickoffUK": "19:30"
+      },
+      {
+        "matchId": 275774,
+        "home": "Hull FC",
+        "away": "Catalans Dragons",
+        "date": "2027-04-03",
+        "day": 86,
+        "kickoff": "20:00",
+        "venue": "MKM Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275773,
+        "home": "St Helens",
+        "away": "York Knights",
+        "date": "2027-04-03",
+        "day": 86,
+        "kickoff": "17:30",
+        "venue": "The BrewDog Stadium",
+        "neutral": false,
+        "kickoffUK": "17:30"
+      },
+      {
+        "matchId": 275772,
+        "home": "Huddersfield Giants",
+        "away": "Wakefield Trinity",
+        "date": "2027-04-03",
+        "day": 86,
+        "kickoff": "15:00",
+        "venue": "The Accu Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      },
+      {
+        "matchId": 275775,
+        "home": "Warrington Wolves",
+        "away": "London Broncos",
+        "date": "2027-04-04",
+        "day": 87,
+        "kickoff": "15:00",
+        "venue": "Halliwell Jones Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275777,
+        "home": "Castleford Tigers",
+        "away": "Huddersfield Giants",
+        "date": "2027-04-15",
+        "day": 98,
+        "kickoff": "20:00",
+        "venue": "The OneBore Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275779,
+        "home": "Wigan Warriors",
+        "away": "Leeds Rhinos",
+        "date": "2027-04-16",
+        "day": 99,
+        "kickoff": "20:00",
+        "venue": "The Brick Community Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275778,
+        "home": "Toulouse Olympique",
+        "away": "Wakefield Trinity",
+        "date": "2027-04-16",
+        "day": 99,
+        "kickoff": "18:00",
+        "venue": "Stade Ernest Wallon",
+        "neutral": false,
+        "kickoffUK": "17:00"
+      },
+      {
+        "matchId": 275782,
+        "home": "Leigh Leopards",
+        "away": "St Helens",
+        "date": "2027-04-17",
+        "day": 100,
+        "kickoff": "20:00",
+        "venue": "Leigh Sports Village Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275781,
+        "home": "Catalans Dragons",
+        "away": "York Knights",
+        "date": "2027-04-17",
+        "day": 100,
+        "kickoff": "17:30",
+        "venue": "Stade Gilbert Brutus",
+        "neutral": false,
+        "kickoffUK": "16:30"
+      },
+      {
+        "matchId": 275780,
+        "home": "London Broncos",
+        "away": "Hull FC",
+        "date": "2027-04-17",
+        "day": 100,
+        "kickoff": "15:00",
+        "venue": "Cherry Red Records Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      },
+      {
+        "matchId": 275783,
+        "home": "Bradford Bulls",
+        "away": "Warrington Wolves",
+        "date": "2027-04-18",
+        "day": 101,
+        "kickoff": "15:00",
+        "venue": "Bartercard Odsal Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275785,
+        "home": "Leeds Rhinos",
+        "away": "Hull KR",
+        "date": "2027-04-22",
+        "day": 105,
+        "kickoff": "20:00",
+        "venue": "AMT Headingley Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275787,
+        "home": "Leigh Leopards",
+        "away": "Catalans Dragons",
+        "date": "2027-04-23",
+        "day": 106,
+        "kickoff": "20:00",
+        "venue": "Leigh Sports Village Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275786,
+        "home": "London Broncos",
+        "away": "Castleford Tigers",
+        "date": "2027-04-23",
+        "day": 106,
+        "kickoff": "19:30",
+        "venue": "Cherry Red Records Stadium",
+        "neutral": false,
+        "kickoffUK": "19:30"
+      },
+      {
+        "matchId": 275790,
+        "home": "Wakefield Trinity",
+        "away": "Bradford Bulls",
+        "date": "2027-04-24",
+        "day": 107,
+        "kickoff": "20:00",
+        "venue": "The Diy Kitchens Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275789,
+        "home": "Warrington Wolves",
+        "away": "Wigan Warriors",
+        "date": "2027-04-24",
+        "day": 107,
+        "kickoff": "17:30",
+        "venue": "Laya Arena",
+        "neutral": false,
+        "kickoffUK": "17:30"
+      },
+      {
+        "matchId": 275788,
+        "home": "York Knights",
+        "away": "Toulouse Olympique",
+        "date": "2027-04-24",
+        "day": 107,
+        "kickoff": "15:00",
+        "venue": "LNER Community Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      },
+      {
+        "matchId": 275791,
+        "home": "St Helens",
+        "away": "Hull FC",
+        "date": "2027-04-25",
+        "day": 108,
+        "kickoff": "14:00",
+        "venue": "Laya Arena",
+        "neutral": false,
+        "kickoffUK": "14:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275796,
+        "home": "Hull FC",
+        "away": "Hull KR",
+        "date": "2027-05-01",
+        "day": 114,
+        "kickoff": "17:30",
+        "venue": "Hill Dickinson Stadium",
+        "neutral": true,
+        "kickoffUK": "17:30"
+      },
+      {
+        "matchId": 275794,
+        "home": "Warrington Wolves",
+        "away": "Leigh Leopards",
+        "date": "2027-05-01",
+        "day": 114,
+        "kickoff": "15:00",
+        "venue": "Hill Dickinson Stadium",
+        "neutral": true,
+        "kickoffUK": "15:00"
+      },
+      {
+        "matchId": 275793,
+        "home": "Bradford Bulls",
+        "away": "Huddersfield Giants",
+        "date": "2027-05-01",
+        "day": 114,
+        "kickoff": "12:30",
+        "venue": "Hill Dickinson Stadium",
+        "neutral": true,
+        "kickoffUK": "12:30"
+      },
+      {
+        "matchId": 275795,
+        "home": "Toulouse Olympique",
+        "away": "Catalans Dragons",
+        "date": "2027-05-01",
+        "day": 114,
+        "kickoff": "00:00",
+        "venue": "Hill Dickinson Stadium",
+        "neutral": true,
+        "kickoffUK": "23:00"
+      },
+      {
+        "matchId": 275799,
+        "home": "St Helens",
+        "away": "Wigan Warriors",
+        "date": "2027-05-02",
+        "day": 115,
+        "kickoff": "17:30",
+        "venue": "Hill Dickinson Stadium",
+        "neutral": true,
+        "kickoffUK": "17:30"
+      },
+      {
+        "matchId": 275798,
+        "home": "Leeds Rhinos",
+        "away": "Wakefield Trinity",
+        "date": "2027-05-02",
+        "day": 115,
+        "kickoff": "15:00",
+        "venue": "Hill Dickinson Stadium",
+        "neutral": true,
+        "kickoffUK": "15:00"
+      },
+      {
+        "matchId": 275797,
+        "home": "Castleford Tigers",
+        "away": "York Knights",
+        "date": "2027-05-02",
+        "day": 115,
+        "kickoff": "12:30",
+        "venue": "Hill Dickinson Stadium",
+        "neutral": true,
+        "kickoffUK": "12:30"
+      }
+    ],
+    [
+      {
+        "matchId": 275801,
+        "home": "Wigan Warriors",
+        "away": "Leigh Leopards",
+        "date": "2027-05-13",
+        "day": 126,
+        "kickoff": "20:00",
+        "venue": "The Brick Community Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275803,
+        "home": "Wakefield Trinity",
+        "away": "Warrington Wolves",
+        "date": "2027-05-14",
+        "day": 127,
+        "kickoff": "20:00",
+        "venue": "The Diy Kitchens Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275802,
+        "home": "Toulouse Olympique",
+        "away": "Castleford Tigers",
+        "date": "2027-05-14",
+        "day": 127,
+        "kickoff": "18:00",
+        "venue": "Stade Ernest Wallon",
+        "neutral": false,
+        "kickoffUK": "17:00"
+      },
+      {
+        "matchId": 275806,
+        "home": "Hull KR",
+        "away": "St Helens",
+        "date": "2027-05-15",
+        "day": 128,
+        "kickoff": "20:00",
+        "venue": "Sewell Group Craven Park",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275804,
+        "home": "Bradford Bulls",
+        "away": "Catalans Dragons",
+        "date": "2027-05-15",
+        "day": 128,
+        "kickoff": "17:30",
+        "venue": "Bartercard Odsal Stadium",
+        "neutral": false,
+        "kickoffUK": "17:30"
+      },
+      {
+        "matchId": 275805,
+        "home": "Huddersfield Giants",
+        "away": "London Broncos",
+        "date": "2027-05-15",
+        "day": 128,
+        "kickoff": "15:00",
+        "venue": "Autex Acoustics Arena",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      },
+      {
+        "matchId": 275807,
+        "home": "York Knights",
+        "away": "Hull FC",
+        "date": "2027-05-16",
+        "day": 129,
+        "kickoff": "15:00",
+        "venue": "LNER Community Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275809,
+        "home": "Warrington Wolves",
+        "away": "Huddersfield Giants",
+        "date": "2027-05-20",
+        "day": 133,
+        "kickoff": "20:00",
+        "venue": "Halliwell Jones Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275811,
+        "home": "St Helens",
+        "away": "Leeds Rhinos",
+        "date": "2027-05-21",
+        "day": 134,
+        "kickoff": "20:00",
+        "venue": "The BrewDog Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275810,
+        "home": "Leigh Leopards",
+        "away": "Bradford Bulls",
+        "date": "2027-05-21",
+        "day": 134,
+        "kickoff": "19:30",
+        "venue": "Leigh Sports Village Stadium",
+        "neutral": false,
+        "kickoffUK": "19:30"
+      },
+      {
+        "matchId": 275814,
+        "home": "Catalans Dragons",
+        "away": "Wigan Warriors",
+        "date": "2027-05-22",
+        "day": 135,
+        "kickoff": "20:00",
+        "venue": "Stade Gilbert Brutus",
+        "neutral": false,
+        "kickoffUK": "19:00"
+      },
+      {
+        "matchId": 275813,
+        "home": "London Broncos",
+        "away": "Hull KR",
+        "date": "2027-05-22",
+        "day": 135,
+        "kickoff": "17:30",
+        "venue": "Cherry Red Records Stadium",
+        "neutral": false,
+        "kickoffUK": "17:30"
+      },
+      {
+        "matchId": 275812,
+        "home": "Hull FC",
+        "away": "Toulouse Olympique",
+        "date": "2027-05-22",
+        "day": 135,
+        "kickoff": "15:00",
+        "venue": "MKM Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      },
+      {
+        "matchId": 275815,
+        "home": "York Knights",
+        "away": "Wakefield Trinity",
+        "date": "2027-05-23",
+        "day": 136,
+        "kickoff": "15:00",
+        "venue": "LNER Community Stadium",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275817,
+        "home": "Hull FC",
+        "away": "Bradford Bulls",
+        "date": "2027-05-26",
+        "day": 139,
+        "kickoff": "20:00",
+        "venue": "MKM Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275819,
+        "home": "Wakefield Trinity",
+        "away": "Wigan Warriors",
+        "date": "2027-05-28",
+        "day": 141,
+        "kickoff": "20:00",
+        "venue": "The Diy Kitchens Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275818,
+        "home": "Toulouse Olympique",
+        "away": "Warrington Wolves",
+        "date": "2027-05-28",
+        "day": 141,
+        "kickoff": "18:00",
+        "venue": "Stade Ernest Wallon",
+        "neutral": false,
+        "kickoffUK": "17:00"
+      },
+      {
+        "matchId": 275822,
+        "home": "Castleford Tigers",
+        "away": "Leigh Leopards",
+        "date": "2027-05-29",
+        "day": 142,
+        "kickoff": "20:00",
+        "venue": "The OneBore Stadium",
+        "neutral": false,
+        "kickoffUK": "20:00"
+      },
+      {
+        "matchId": 275821,
+        "home": "Leeds Rhinos",
+        "away": "London Broncos",
+        "date": "2027-05-29",
+        "day": 142,
+        "kickoff": "17:30",
+        "venue": "AMT Headingley Stadium",
+        "neutral": false,
+        "kickoffUK": "17:30"
+      },
+      {
+        "matchId": 275820,
+        "home": "Huddersfield Giants",
+        "away": "Catalans Dragons",
+        "date": "2027-05-29",
+        "day": 142,
+        "kickoff": "15:00",
+        "venue": "Autex Acoustics Arena",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      },
+      {
+        "matchId": 275823,
+        "home": "Hull KR",
+        "away": "York Knights",
+        "date": "2027-05-30",
+        "day": 143,
+        "kickoff": "15:00",
+        "venue": "Sewell Group Craven Park",
+        "neutral": false,
+        "kickoffUK": "15:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275826,
+        "home": "Toulouse Olympique",
+        "away": "London Broncos",
+        "date": "2027-06-11",
+        "day": 155,
+        "kickoff": "18:00",
+        "venue": "Stade Ernest Wallon",
+        "neutral": false,
+        "kickoffUK": "17:00"
+      },
+      {
+        "matchId": 275829,
+        "home": "Catalans Dragons",
+        "away": "Hull FC",
+        "date": "2027-06-12",
+        "day": 156,
+        "kickoff": "17:30",
+        "venue": "Stade Gilbert Brutus",
+        "neutral": false,
+        "kickoffUK": "16:30"
+      },
+      {
+        "matchId": 275831,
+        "home": "Warrington Wolves",
+        "away": "York Knights",
+        "date": "2027-06-13",
+        "day": 157,
+        "kickoff": "00:00",
+        "venue": "Halliwell Jones Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275830,
+        "home": "Huddersfield Giants",
+        "away": "St Helens",
+        "date": "2027-06-13",
+        "day": 157,
+        "kickoff": "00:00",
+        "venue": "Autex Acoustics Arena",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275828,
+        "home": "Castleford Tigers",
+        "away": "Leeds Rhinos",
+        "date": "2027-06-13",
+        "day": 157,
+        "kickoff": "00:00",
+        "venue": "The OneBore Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275827,
+        "home": "Bradford Bulls",
+        "away": "Wigan Warriors",
+        "date": "2027-06-13",
+        "day": 157,
+        "kickoff": "00:00",
+        "venue": "Bartercard Odsal Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275825,
+        "home": "Hull KR",
+        "away": "Wakefield Trinity",
+        "date": "2027-06-13",
+        "day": 157,
+        "kickoff": "00:00",
+        "venue": "Sewell Group Craven Park",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275833,
+        "home": "Toulouse Olympique",
+        "away": "St Helens",
+        "date": "2027-06-18",
+        "day": 162,
+        "kickoff": "18:00",
+        "venue": "Stade Ernest Wallon",
+        "neutral": false,
+        "kickoffUK": "17:00"
+      },
+      {
+        "matchId": 275834,
+        "home": "Catalans Dragons",
+        "away": "Leigh Leopards",
+        "date": "2027-06-19",
+        "day": 163,
+        "kickoff": "17:30",
+        "venue": "Stade Gilbert Brutus",
+        "neutral": false,
+        "kickoffUK": "16:30"
+      },
+      {
+        "matchId": 275839,
+        "home": "Warrington Wolves",
+        "away": "Leeds Rhinos",
+        "date": "2027-06-20",
+        "day": 164,
+        "kickoff": "00:00",
+        "venue": "Halliwell Jones Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275838,
+        "home": "Wakefield Trinity",
+        "away": "Hull FC",
+        "date": "2027-06-20",
+        "day": 164,
+        "kickoff": "00:00",
+        "venue": "The Diy Kitchens Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275837,
+        "home": "Huddersfield Giants",
+        "away": "Wigan Warriors",
+        "date": "2027-06-20",
+        "day": 164,
+        "kickoff": "00:00",
+        "venue": "Autex Acoustics Arena",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275836,
+        "home": "Hull KR",
+        "away": "Castleford Tigers",
+        "date": "2027-06-20",
+        "day": 164,
+        "kickoff": "00:00",
+        "venue": "Sewell Group Craven Park",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275835,
+        "home": "Bradford Bulls",
+        "away": "London Broncos",
+        "date": "2027-06-20",
+        "day": 164,
+        "kickoff": "00:00",
+        "venue": "Bartercard Odsal Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275843,
+        "home": "Catalans Dragons",
+        "away": "London Broncos",
+        "date": "2027-06-26",
+        "day": 170,
+        "kickoff": "17:30",
+        "venue": "Stade Gilbert Brutus",
+        "neutral": false,
+        "kickoffUK": "16:30"
+      },
+      {
+        "matchId": 275847,
+        "home": "York Knights",
+        "away": "Leeds Rhinos",
+        "date": "2027-06-26",
+        "day": 170,
+        "kickoff": "00:00",
+        "venue": "LNER Community Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275846,
+        "home": "Warrington Wolves",
+        "away": "Hull FC",
+        "date": "2027-06-26",
+        "day": 170,
+        "kickoff": "00:00",
+        "venue": "Halliwell Jones Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275845,
+        "home": "Wakefield Trinity",
+        "away": "Leigh Leopards",
+        "date": "2027-06-26",
+        "day": 170,
+        "kickoff": "00:00",
+        "venue": "The Diy Kitchens Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275844,
+        "home": "Huddersfield Giants",
+        "away": "Hull KR",
+        "date": "2027-06-26",
+        "day": 170,
+        "kickoff": "00:00",
+        "venue": "Autex Acoustics Arena",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275842,
+        "home": "Castleford Tigers",
+        "away": "St Helens",
+        "date": "2027-06-26",
+        "day": 170,
+        "kickoff": "00:00",
+        "venue": "The OneBore Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275841,
+        "home": "Bradford Bulls",
+        "away": "Toulouse Olympique",
+        "date": "2027-06-26",
+        "day": 170,
+        "kickoff": "00:00",
+        "venue": "Bartercard Odsal Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275849,
+        "home": "Toulouse Olympique",
+        "away": "Huddersfield Giants",
+        "date": "2027-07-02",
+        "day": 176,
+        "kickoff": "18:00",
+        "venue": "Stade Ernest Wallon",
+        "neutral": false,
+        "kickoffUK": "17:00"
+      },
+      {
+        "matchId": 275851,
+        "home": "Catalans Dragons",
+        "away": "Warrington Wolves",
+        "date": "2027-07-03",
+        "day": 177,
+        "kickoff": "05:30",
+        "venue": "Stade Gilbert Brutus",
+        "neutral": false,
+        "kickoffUK": "04:30"
+      },
+      {
+        "matchId": 275855,
+        "home": "York Knights",
+        "away": "Wigan Warriors",
+        "date": "2027-07-03",
+        "day": 177,
+        "kickoff": "00:00",
+        "venue": "LNER Community Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275854,
+        "home": "Wakefield Trinity",
+        "away": "London Broncos",
+        "date": "2027-07-03",
+        "day": 177,
+        "kickoff": "00:00",
+        "venue": "The Diy Kitchens Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275853,
+        "home": "St Helens",
+        "away": "Leigh Leopards",
+        "date": "2027-07-03",
+        "day": 177,
+        "kickoff": "00:00",
+        "venue": "The BrewDog Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275852,
+        "home": "Hull KR",
+        "away": "Leeds Rhinos",
+        "date": "2027-07-03",
+        "day": 177,
+        "kickoff": "00:00",
+        "venue": "Sewell Group Craven Park",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275850,
+        "home": "Castleford Tigers",
+        "away": "Bradford Bulls",
+        "date": "2027-07-03",
+        "day": 177,
+        "kickoff": "00:00",
+        "venue": "The OneBore Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275863,
+        "home": "St Helens",
+        "away": "Warrington Wolves",
+        "date": "2027-07-10",
+        "day": 184,
+        "kickoff": "00:00",
+        "venue": "The BrewDog Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275862,
+        "home": "London Broncos",
+        "away": "York Knights",
+        "date": "2027-07-10",
+        "day": 184,
+        "kickoff": "00:00",
+        "venue": "Cherry Red Records Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275861,
+        "home": "Leigh Leopards",
+        "away": "Leeds Rhinos",
+        "date": "2027-07-10",
+        "day": 184,
+        "kickoff": "00:00",
+        "venue": "Leigh Sports Village Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275860,
+        "home": "Hull FC",
+        "away": "Huddersfield Giants",
+        "date": "2027-07-10",
+        "day": 184,
+        "kickoff": "00:00",
+        "venue": "MKM Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275859,
+        "home": "Bradford Bulls",
+        "away": "Wakefield Trinity",
+        "date": "2027-07-10",
+        "day": 184,
+        "kickoff": "00:00",
+        "venue": "Bartercard Odsal Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275858,
+        "home": "Wigan Warriors",
+        "away": "Castleford Tigers",
+        "date": "2027-07-10",
+        "day": 184,
+        "kickoff": "00:00",
+        "venue": "The Brick Community Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275857,
+        "home": "Hull KR",
+        "away": "Catalans Dragons",
+        "date": "2027-07-10",
+        "day": 184,
+        "kickoff": "00:00",
+        "venue": "Sewell Group Craven Park",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275869,
+        "home": "Warrington Wolves",
+        "away": "Bradford Bulls",
+        "date": "2027-07-17",
+        "day": 191,
+        "kickoff": "00:00",
+        "venue": "Halliwell Jones Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275868,
+        "home": "Leeds Rhinos",
+        "away": "Wakefield Trinity",
+        "date": "2027-07-17",
+        "day": 191,
+        "kickoff": "00:00",
+        "venue": "AMT Headingley Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275867,
+        "home": "Huddersfield Giants",
+        "away": "Castleford Tigers",
+        "date": "2027-07-17",
+        "day": 191,
+        "kickoff": "00:00",
+        "venue": "Autex Acoustics Arena",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275866,
+        "home": "Hull FC",
+        "away": "St Helens",
+        "date": "2027-07-17",
+        "day": 191,
+        "kickoff": "00:00",
+        "venue": "MKM Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275865,
+        "home": "London Broncos",
+        "away": "Leigh Leopards",
+        "date": "2027-07-17",
+        "day": 191,
+        "kickoff": "00:00",
+        "venue": "Cherry Red Records Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275871,
+        "home": "York Knights",
+        "away": "Catalans Dragons",
+        "date": "2027-07-18",
+        "day": 192,
+        "kickoff": "00:00",
+        "venue": "LNER Community Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275870,
+        "home": "Wigan Warriors",
+        "away": "Toulouse Olympique",
+        "date": "2027-07-18",
+        "day": 192,
+        "kickoff": "00:00",
+        "venue": "The Brick Community Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275876,
+        "home": "Catalans Dragons",
+        "away": "Bradford Bulls",
+        "date": "2027-07-23",
+        "day": 197,
+        "kickoff": "18:00",
+        "venue": "Stade Gilbert Brutus",
+        "neutral": false,
+        "kickoffUK": "17:00"
+      },
+      {
+        "matchId": 275873,
+        "home": "Toulouse Olympique",
+        "away": "Hull FC",
+        "date": "2027-07-24",
+        "day": 198,
+        "kickoff": "17:30",
+        "venue": "Stade Ernest Wallon",
+        "neutral": false,
+        "kickoffUK": "16:30"
+      },
+      {
+        "matchId": 275879,
+        "home": "York Knights",
+        "away": "Leigh Leopards",
+        "date": "2027-07-25",
+        "day": 199,
+        "kickoff": "00:00",
+        "venue": "LNER Community Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275878,
+        "home": "Wigan Warriors",
+        "away": "Warrington Wolves",
+        "date": "2027-07-25",
+        "day": 199,
+        "kickoff": "00:00",
+        "venue": "The Brick Community Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275877,
+        "home": "Huddersfield Giants",
+        "away": "Leeds Rhinos",
+        "date": "2027-07-25",
+        "day": 199,
+        "kickoff": "00:00",
+        "venue": "Autex Acoustics Arena",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275875,
+        "home": "St Helens",
+        "away": "Hull KR",
+        "date": "2027-07-25",
+        "day": 199,
+        "kickoff": "00:00",
+        "venue": "The BrewDog Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275874,
+        "home": "Castleford Tigers",
+        "away": "London Broncos",
+        "date": "2027-07-25",
+        "day": 199,
+        "kickoff": "00:00",
+        "venue": "The OneBore Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275887,
+        "home": "Leigh Leopards",
+        "away": "Hull KR",
+        "date": "2027-07-31",
+        "day": 205,
+        "kickoff": "00:30",
+        "venue": "Leigh Sports Village Stadium",
+        "neutral": false,
+        "kickoffUK": "00:30"
+      },
+      {
+        "matchId": 275886,
+        "home": "York Knights",
+        "away": "Castleford Tigers",
+        "date": "2027-07-31",
+        "day": 205,
+        "kickoff": "00:00",
+        "venue": "LNER Community Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275885,
+        "home": "Bradford Bulls",
+        "away": "Huddersfield Giants",
+        "date": "2027-07-31",
+        "day": 205,
+        "kickoff": "00:00",
+        "venue": "Bartercard Odsal Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275884,
+        "home": "Wakefield Trinity",
+        "away": "Catalans Dragons",
+        "date": "2027-07-31",
+        "day": 205,
+        "kickoff": "00:00",
+        "venue": "The Diy Kitchens Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275883,
+        "home": "Hull FC",
+        "away": "Wigan Warriors",
+        "date": "2027-07-31",
+        "day": 205,
+        "kickoff": "00:00",
+        "venue": "MKM Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275882,
+        "home": "London Broncos",
+        "away": "Warrington Wolves",
+        "date": "2027-07-31",
+        "day": 205,
+        "kickoff": "00:00",
+        "venue": "Cherry Red Records Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275881,
+        "home": "Leeds Rhinos",
+        "away": "Toulouse Olympique",
+        "date": "2027-07-31",
+        "day": 205,
+        "kickoff": "00:00",
+        "venue": "AMT Headingley Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275891,
+        "home": "Catalans Dragons",
+        "away": "Toulouse Olympique",
+        "date": "2027-08-07",
+        "day": 212,
+        "kickoff": "17:30",
+        "venue": "Stade Gilbert Brutus",
+        "neutral": false,
+        "kickoffUK": "16:30"
+      },
+      {
+        "matchId": 275895,
+        "home": "Warrington Wolves",
+        "away": "Leigh Leopards",
+        "date": "2027-08-07",
+        "day": 212,
+        "kickoff": "00:00",
+        "venue": "Halliwell Jones Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275894,
+        "home": "St Helens",
+        "away": "Wigan Warriors",
+        "date": "2027-08-07",
+        "day": 212,
+        "kickoff": "00:00",
+        "venue": "The BrewDog Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275893,
+        "home": "Huddersfield Giants",
+        "away": "York Knights",
+        "date": "2027-08-07",
+        "day": 212,
+        "kickoff": "00:00",
+        "venue": "Autex Acoustics Arena",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275892,
+        "home": "Hull KR",
+        "away": "Hull FC",
+        "date": "2027-08-07",
+        "day": 212,
+        "kickoff": "00:00",
+        "venue": "Sewell Group Craven Park",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275890,
+        "home": "Castleford Tigers",
+        "away": "Wakefield Trinity",
+        "date": "2027-08-07",
+        "day": 212,
+        "kickoff": "00:00",
+        "venue": "The OneBore Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275889,
+        "home": "Bradford Bulls",
+        "away": "Leeds Rhinos",
+        "date": "2027-08-07",
+        "day": 212,
+        "kickoff": "00:00",
+        "venue": "Bartercard Odsal Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275902,
+        "home": "Toulouse Olympique",
+        "away": "Hull KR",
+        "date": "2027-08-14",
+        "day": 219,
+        "kickoff": "17:30",
+        "venue": "Stade Ernest Wallon",
+        "neutral": false,
+        "kickoffUK": "16:30"
+      },
+      {
+        "matchId": 275903,
+        "home": "Wakefield Trinity",
+        "away": "St Helens",
+        "date": "2027-08-14",
+        "day": 219,
+        "kickoff": "00:00",
+        "venue": "The Diy Kitchens Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275901,
+        "home": "London Broncos",
+        "away": "Bradford Bulls",
+        "date": "2027-08-14",
+        "day": 219,
+        "kickoff": "00:00",
+        "venue": "Cherry Red Records Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275900,
+        "home": "Leeds Rhinos",
+        "away": "Castleford Tigers",
+        "date": "2027-08-14",
+        "day": 219,
+        "kickoff": "00:00",
+        "venue": "AMT Headingley Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275899,
+        "home": "Hull FC",
+        "away": "York Knights",
+        "date": "2027-08-14",
+        "day": 219,
+        "kickoff": "00:00",
+        "venue": "MKM Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275898,
+        "home": "Wigan Warriors",
+        "away": "Catalans Dragons",
+        "date": "2027-08-14",
+        "day": 219,
+        "kickoff": "00:00",
+        "venue": "The Brick Community Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275897,
+        "home": "Leigh Leopards",
+        "away": "Huddersfield Giants",
+        "date": "2027-08-14",
+        "day": 219,
+        "kickoff": "00:00",
+        "venue": "Leigh Sports Village Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275909,
+        "home": "Toulouse Olympique",
+        "away": "Leigh Leopards",
+        "date": "2027-08-21",
+        "day": 226,
+        "kickoff": "17:30",
+        "venue": "Stade Ernest Wallon",
+        "neutral": false,
+        "kickoffUK": "16:30"
+      },
+      {
+        "matchId": 275911,
+        "home": "York Knights",
+        "away": "Bradford Bulls",
+        "date": "2027-08-21",
+        "day": 226,
+        "kickoff": "00:00",
+        "venue": "LNER Community Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275910,
+        "home": "Warrington Wolves",
+        "away": "Wakefield Trinity",
+        "date": "2027-08-21",
+        "day": 226,
+        "kickoff": "00:00",
+        "venue": "Halliwell Jones Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275908,
+        "home": "Leeds Rhinos",
+        "away": "Wigan Warriors",
+        "date": "2027-08-21",
+        "day": 226,
+        "kickoff": "00:00",
+        "venue": "AMT Headingley Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275907,
+        "home": "Castleford Tigers",
+        "away": "Hull FC",
+        "date": "2027-08-21",
+        "day": 226,
+        "kickoff": "00:00",
+        "venue": "The OneBore Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275906,
+        "home": "St Helens",
+        "away": "Huddersfield Giants",
+        "date": "2027-08-21",
+        "day": 226,
+        "kickoff": "00:00",
+        "venue": "The BrewDog Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275905,
+        "home": "Hull KR",
+        "away": "London Broncos",
+        "date": "2027-08-21",
+        "day": 226,
+        "kickoff": "00:00",
+        "venue": "Sewell Group Craven Park",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275915,
+        "home": "Castleford Tigers",
+        "away": "Catalans Dragons",
+        "date": "2027-08-28",
+        "day": 233,
+        "kickoff": "00:30",
+        "venue": "The OneBore Stadium",
+        "neutral": false,
+        "kickoffUK": "00:30"
+      },
+      {
+        "matchId": 275919,
+        "home": "Wigan Warriors",
+        "away": "York Knights",
+        "date": "2027-08-28",
+        "day": 233,
+        "kickoff": "00:00",
+        "venue": "The Brick Community Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275918,
+        "home": "Wakefield Trinity",
+        "away": "Toulouse Olympique",
+        "date": "2027-08-28",
+        "day": 233,
+        "kickoff": "00:00",
+        "venue": "The Diy Kitchens Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275917,
+        "home": "St Helens",
+        "away": "London Broncos",
+        "date": "2027-08-28",
+        "day": 233,
+        "kickoff": "00:00",
+        "venue": "The BrewDog Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275916,
+        "home": "Hull FC",
+        "away": "Leigh Leopards",
+        "date": "2027-08-28",
+        "day": 233,
+        "kickoff": "00:00",
+        "venue": "MKM Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275914,
+        "home": "Bradford Bulls",
+        "away": "Hull KR",
+        "date": "2027-08-28",
+        "day": 233,
+        "kickoff": "00:00",
+        "venue": "Bartercard Odsal Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275913,
+        "home": "Huddersfield Giants",
+        "away": "Warrington Wolves",
+        "date": "2027-08-28",
+        "day": 233,
+        "kickoff": "00:00",
+        "venue": "Autex Acoustics Arena",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275922,
+        "home": "Toulouse Olympique",
+        "away": "Bradford Bulls",
+        "date": "2027-09-03",
+        "day": 239,
+        "kickoff": "18:00",
+        "venue": "Stade Ernest Wallon",
+        "neutral": false,
+        "kickoffUK": "17:00"
+      },
+      {
+        "matchId": 275923,
+        "home": "Catalans Dragons",
+        "away": "Hull KR",
+        "date": "2027-09-04",
+        "day": 240,
+        "kickoff": "17:30",
+        "venue": "Stade Gilbert Brutus",
+        "neutral": false,
+        "kickoffUK": "16:30"
+      },
+      {
+        "matchId": 275927,
+        "home": "Wigan Warriors",
+        "away": "Huddersfield Giants",
+        "date": "2027-09-04",
+        "day": 240,
+        "kickoff": "00:00",
+        "venue": "The Brick Community Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275926,
+        "home": "London Broncos",
+        "away": "Wakefield Trinity",
+        "date": "2027-09-04",
+        "day": 240,
+        "kickoff": "00:00",
+        "venue": "Cherry Red Records Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275925,
+        "home": "Leigh Leopards",
+        "away": "Castleford Tigers",
+        "date": "2027-09-04",
+        "day": 240,
+        "kickoff": "00:00",
+        "venue": "Leigh Sports Village Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275924,
+        "home": "Hull FC",
+        "away": "Leeds Rhinos",
+        "date": "2027-09-04",
+        "day": 240,
+        "kickoff": "00:00",
+        "venue": "MKM Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275921,
+        "home": "Warrington Wolves",
+        "away": "St Helens",
+        "date": "2027-09-04",
+        "day": 240,
+        "kickoff": "00:00",
+        "venue": "Halliwell Jones Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      }
+    ],
+    [
+      {
+        "matchId": 275935,
+        "home": "Castleford Tigers",
+        "away": "York Knights",
+        "date": "2027-09-12",
+        "day": 248,
+        "kickoff": "00:00",
+        "venue": "The OneBore Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275934,
+        "home": "St Helens",
+        "away": "Toulouse Olympique",
+        "date": "2027-09-12",
+        "day": 248,
+        "kickoff": "00:00",
+        "venue": "The BrewDog Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275933,
+        "home": "London Broncos",
+        "away": "Huddersfield Giants",
+        "date": "2027-09-12",
+        "day": 248,
+        "kickoff": "00:00",
+        "venue": "Cherry Red Records Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275932,
+        "home": "Leeds Rhinos",
+        "away": "Catalans Dragons",
+        "date": "2027-09-12",
+        "day": 248,
+        "kickoff": "00:00",
+        "venue": "AMT Headingley Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275931,
+        "home": "Hull KR",
+        "away": "Wigan Warriors",
+        "date": "2027-09-12",
+        "day": 248,
+        "kickoff": "00:00",
+        "venue": "Sewell Group Craven Park",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275930,
+        "home": "Leigh Leopards",
+        "away": "Wakefield Trinity",
+        "date": "2027-09-12",
+        "day": 248,
+        "kickoff": "00:00",
+        "venue": "Leigh Sports Village Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      },
+      {
+        "matchId": 275929,
+        "home": "Hull FC",
+        "away": "Warrington Wolves",
+        "date": "2027-09-12",
+        "day": 248,
+        "kickoff": "00:00",
+        "venue": "MKM Stadium",
+        "neutral": false,
+        "kickoffUK": "00:00"
+      }
+    ]
+  ],
+  "explicitByes": [
+    {
+      "round": 3,
+      "club": "Warrington Wolves",
+      "date": "2027-02-13"
+    },
+    {
+      "round": 29,
+      "club": "Bradford Bulls",
+      "date": "2027-09-11"
+    }
+  ],
+  "note": "Published teams and calendar dates from Match Centre as checked 2027-01-01; later kickoffs can be provisional."
+}

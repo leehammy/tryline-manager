@@ -29,7 +29,7 @@ function fixtureEconomics(s,f,m,rng,roster){
  const occupancy=clamp(base+draw*.45+recent+derby-ticketPenalty+(f.stage==='grandfinal'?.20:0)+(rng(s)-.5)*.18,.15,.995);
  const attendance=Math.min(capacity,Math.round(capacity*occupancy/25)*25),price=neutral?24:home.ground.ticketPrice;
  const total=attendance*price,homeGate=neutral?Math.round(total*(f.stage==='grandfinal'?.40:.17)):total,awayGate=neutral?homeGate:0;
- f.finances={attendance,capacity,ticketPrice:price,gate:total,homeGate,awayGate,neutral,venue:neutral?f.stage==='grandfinal'?'Grand Final (neutral)':'Magic Weekend (neutral)':home.ground.name};
+ f.finances={attendance,capacity,ticketPrice:price,gate:total,homeGate,awayGate,neutral,venue:f.venue||(neutral?f.stage==='grandfinal'?'Grand Final (neutral)':'Magic Weekend (neutral)':home.ground.name)};
  if(!neutral){home.ground.homeGames++;home.ground.totalAttendance+=attendance;home.ground.lastAttendance=attendance;}
  return f.finances;
 }
