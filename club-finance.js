@@ -4,7 +4,7 @@
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 let grounds=root.TrylineStadiumPack;
 if(typeof module!=='undefined'&&!grounds){try{grounds=require('./data/stadium-pack.js')}catch{}}
-const categories=['gate','commercial','merchandise','wages','operations','travel','transferIn','transferOut','settlements','facilities','bonuses'];
+const categories=['gate','commercial','merchandise','wages','staffWages','operations','travel','transferIn','transferOut','settlements','facilities','bonuses'];
 function ensure(s,roster){
  for(const t of s.teams){
   const fact=grounds?.stadiums?.[t.sourceId]??null;
@@ -39,17 +39,18 @@ function settleRound(s,round,roster){
   if(t.cupOnly)continue;
   if(t.finance.lastWeek?.season===s.season&&t.finance.lastWeek?.round===s.week+1)continue;
   let f=round.find(x=>x.h===t.id||x.a===t.id),before=t.cash;
-  const weeks={season:s.season,round:s.week+1,gate:0,commercial:0,merchandise:0,wages:0,operations:0,travel:0,bonuses:0};
+  const weeks={season:s.season,round:s.week+1,gate:0,commercial:0,merchandise:0,wages:0,staffWages:0,operations:0,travel:0,bonuses:0};
   const atHome=f?.h===t.id&&!f.neutral,away=f?.a===t.id||f?.neutral;
   const attendance=f?.finances?.attendance??0;
   weeks.gate=f?(f.h===t.id?f.finances?.homeGate:f.finances?.awayGate)??0:0;
   weeks.commercial=Math.round(26000+t.level*240); // fictional sponsor/media share
   weeks.merchandise=Math.round(3500+t.level*35+(atHome?attendance*.65:0));
   weeks.wages=-roster(s,t.id).reduce((n,p)=>n+p.wage,0)-s.players.filter(p=>p.loan?.parent===t.id).reduce((n,p)=>n+Math.max(0,p.loan.originalWage-p.wage),0);
+  weeks.staffWages=-(t.staff??[]).reduce((n,x)=>n+x.wage,0);
   weeks.operations=-Math.round(11000+t.ground.capacity*.32+(atHome?6500+attendance*1.1:0));
   weeks.travel=away?-Math.round(3500+(f.neutral?2500:0)+(/Catalans|Toulouse/.test(s.teams[f.h].name+' '+s.teams[f.a].name)?4500:0)):0;
-  if(f?.result&&((f.h===t.id&&f.result[0]>f.result[1])||(f.a===t.id&&f.result[1]>f.result[0])))weeks.bonuses=-Math.round(2000+t.level*12+roster(s,t.id).filter(p=>(f.playedIds?.[f.h===t.id?0:1]??[]).includes(p.id)).reduce((n,p)=>n+(p.winBonus??0),0));
-  for(const k of ['gate','commercial','merchandise','wages','operations','travel','bonuses'])book(t,k,weeks[k]);
+  if(f?.result&&((f.h===t.id&&f.result[0]>f.result[1])||(f.a===t.id&&f.result[1]>f.result[0])))weeks.bonuses=-Math.round(2000+t.level*12);
+  for(const k of ['gate','commercial','merchandise','wages','staffWages','operations','travel','bonuses'])book(t,k,weeks[k]);
   weeks.net=t.cash-before;weeks.balance=t.cash;t.finance.lastWeek=weeks;t.finance.history.unshift(weeks);t.finance.history=t.finance.history.slice(0,40);
   if(t.ground.project&&--t.ground.project.remaining<=0){t.ground.capacity+=t.ground.project.seats;t.ground.expanded+=t.ground.project.seats;t.ground.project=null;if(t.id===s.team)s.news.unshift({week:s.week,text:'Ground improvement complete. New simulated capacity: '+t.ground.capacity.toLocaleString('en-GB')+'.'});}
  }
